@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roniel — Virtual Assistant, Video Editor &amp; Technical Support</title>
+  <meta
+    name="description"
+    content="Roniel — Virtual Assistant specializing in data entry, Excel/Google Sheets, document formatting, social media promotion, video editing, and technical troubleshooting."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed full-viewport live ASCII field -->
+  <canvas id="ascii-bg" class="ascii-bg" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="wordmark">RONIEL<span class="accent-slash">/</span>VA</a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#how-i-work">How I Work</a>
+          <a href="#showreel">Showreel</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#tools">Tools</a>
+          <a href="#faqs">FAQs</a>
+          <a href="#contact" class="nav-cta">Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          MENU
+        </button>
+      </div>
+
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <a href="#how-i-work">How I Work</a>
+        <a href="#showreel">Showreel</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#tools">Tools</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero container">
+        <div class="hero-scrim">
+          <div class="hero-meta">
+            <span>GMT+8 · PHILIPPINES</span>
+            <span>OPEN FOR VIRTUAL ASSISTANT &amp; TECH SUPPORT ROLES</span>
+          </div>
+
+          <h1 class="hero-title">
+            Reliable operations.<br />
+            Technical &amp; creative execution.
+          </h1>
+
+          <p class="hero-lead">
+            I’m Roniel — a Virtual Assistant focused on accurate data entry,
+            spreadsheet formatting, document preparation, and social media
+            promotion, backed by hands-on skills in video editing, website testing,
+            and technical troubleshooting.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Book a Quick Chat</a>
+            <a href="#showreel" class="btn-ghost">Watch Showreel</a>
+          </div>
+
+          <!-- Single-row desktop ASCII controls -->
+          <div class="ascii-controls" role="region" aria-label="ASCII background controls">
+            <div class="control-group" role="group" aria-label="Wave mode">
+              <span class="control-label">MODE</span>
+              <button type="button" class="ctrl-btn active" data-mode="topo">Topo</button>
+              <button type="button" class="ctrl-btn" data-mode="thermal">Thermal</button>
+              <button type="button" class="ctrl-btn" data-mode="glyphs">Glyphs</button>
+            </div>
+
+            <span class="control-divider" aria-hidden="true"></span>
+
+            <div class="control-group" role="group" aria-label="Character set">
+              <span class="control-label">CHARSET</span>
+              <button type="button" class="ctrl-btn active" data-charset="classic">Classic</button>
+              <button type="button" class="ctrl-btn" data-charset="blocks">Blocks</button>
+              <button type="button" class="ctrl-btn" data-charset="braille">Braille</button>
+            </div>
+
+            <span class="control-hint">Click anywhere to ripple</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- How I Work (Editorial Index Rows) -->
+      <section id="how-i-work" class="editorial-section container">
+        <div class="section-header-row">
+          <h2>How I Work</h2>
+          <span class="section-index">01 / WORKFLOW</span>
+        </div>
+
+        <div class="index-list">
+          <article class="index-row">
+            <span class="row-num">01</span>
+            <h3 class="row-title">Align on Priorities</h3>
+            <p class="row-body">
+              We review your spreadsheets, recurring admin tasks, or promotional
+              needs and set clear checklists so records stay accurate.
+            </p>
+            <span class="row-tag">ONBOARDING</span>
+          </article>
+
+          <article class="index-row">
+            <span class="row-num">02</span>
+            <h3 class="row-title">Daily Execution</h3>
+            <p class="row-body">
+              I handle data entry, formula checks, document formatting, digital file
+              organization, and online research with clean daily updates.
+            </p>
+            <span class="row-tag">OPERATIONS</span>
+          </article>
+
+          <article class="index-row">
+            <span class="row-num">03</span>
+            <h3 class="row-title">Creative &amp; QA Support</h3>
+            <p class="row-body">
+              From promotional social posts and short-form video edits to website
+              testing and bug reporting, I cover extra technical work directly.
+            </p>
+            <span class="row-tag">EXECUTION</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Embedded 16:9 Showreel Player -->
+      <section id="showreel" class="editorial-section container">
+        <div class="section-header-row">
+          <h2>Showreel</h2>
+          <span class="section-index">02 / 16:9 LOOP &amp; MP4</span>
+        </div>
+
+        <div class="showreel-bar">
+          <div class="loop-switcher" role="group" aria-label="Showreel visual loops">
+            <button type="button" class="ctrl-btn active" data-loop="ops">
+              Operations Flow
+            </button>
+            <button type="button" class="ctrl-btn" data-loop="edit">
+              Short-Form Edit Rhythm
+            </button>
+            <button type="button" class="ctrl-btn" data-loop="ascii">
+              ASCII Field
+            </button>
+          </div>
+
+          <div class="showreel-upload">
+            <input
+              type="file"
+              id="mp4-input"
+              accept="video/mp4,video/webm"
+              hidden
+            />
+            <button type="button" id="load-mp4-btn" class="ctrl-btn">
+              Load MP4
+            </button>
+            <button type="button" id="reset-loop-btn" class="ctrl-btn" hidden>
+              Back to Loops
+            </button>
+          </div>
+        </div>
+
+        <div class="showreel-frame">
+          <canvas id="showreel-canvas" class="showreel-media"></canvas>
+          <video
+            id="showreel-video"
+            class="showreel-media"
+            controls
+            playsinline
+            hidden
+          ></video>
+        </div>
+        <p class="showreel-caption" id="showreel-caption">
+          Live procedural loop: Operations Flow — load your own .mp4 or .webm clip anytime to preview it in 16:9.
+        </p>
+      </section>
+
+      <!-- Capabilities & Focus (Editorial Index Rows) -->
+      <section id="capabilities" class="editorial-section container">
+        <div class="section-header-row">
+          <h2>Capabilities &amp; Focus</h2>
+          <span class="section-index">03 / ROLES</span>
+        </div>
+
+        <div class="index-list">
+          <article class="index-row">
+            <span class="row-num">VA / DATA</span>
+            <h3 class="row-title">Virtual Assistant &amp; Data Operations</h3>
+            <p class="row-body">
+              Data entry, spreadsheet formatting, and record organization · Basic
+              Excel formulas, data checking, and statistical calculations · Document
+              formatting, report preparation, and presentation creation · Digital
+              file organization and online research.
+            </p>
+            <span class="row-tag row-tag-accent">CORE ROLE</span>
+          </article>
+
+          <article class="index-row">
+            <span class="row-num">CONTENT</span>
+            <h3 class="row-title">Social Promotion &amp; Video Editing</h3>
+            <p class="row-body">
+              Social media product advertising and promotional posting · Short-form
+              video editing for Reels, TikTok, and YouTube Shorts with clean pacing,
+              captions, and organized media assets.
+            </p>
+            <span class="row-tag">CREATIVE</span>
+          </article>
+
+          <article class="index-row">
+            <span class="row-num">TECH / QA</span>
+            <h3 class="row-title">Technical &amp; Web Testing Support</h3>
+            <p class="row-body">
+              PC repair and basic hardware and software troubleshooting · Basic web
+              development, website testing, and bug identification · Digital logic,
+              electronic circuit simulation, and basic 3D CAD modeling.
+            </p>
+            <span class="row-tag">TECHNICAL</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tools & Software Familiarity (Editorial Index Rows) -->
+      <section id="tools" class="editorial-section container">
+        <div class="section-header-row">
+          <h2>Tools &amp; Software</h2>
+          <span class="section-index">04 / TOOLING</span>
+        </div>
+
+        <div class="index-list">
+          <div class="index-row">
+            <span class="row-num">01</span>
+            <h3 class="row-title">Office &amp; Spreadsheets</h3>
+            <p class="row-body">
+              Microsoft Excel · Microsoft Word · Microsoft PowerPoint · Google Sheets · Google Docs
+            </p>
+            <span class="row-tag">ADMIN</span>
+          </div>
+
+          <div class="index-row">
+            <span class="row-num">02</span>
+            <h3 class="row-title">Web &amp; Development</h3>
+            <p class="row-body">
+              GitHub · Visual Studio Code · HTML · CSS · JavaScript (basic)
+            </p>
+            <span class="row-tag">WEB / QA</span>
+          </div>
+
+          <div class="index-row">
+            <span class="row-num">03</span>
+            <h3 class="row-title">Engineering &amp; CAD (Coursework)</h3>
+            <p class="row-body">
+              Solid Edge · Tinkercad Circuits · EasyEDA · Digital Logic &amp; Circuit Simulation
+            </p>
+            <span class="row-tag">COURSEWORK</span>
+          </div>
+
+          <div class="index-row">
+            <span class="row-num">04</span>
+            <h3 class="row-title">Video &amp; Social Media</h3>
+            <p class="row-body">
+              CapCut · Canva · Social Media Promotional Posting &amp; Asset Organization
+            </p>
+            <span class="row-tag">CONTENT</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section id="faqs" class="editorial-section container">
+        <div class="section-header-row">
+          <h2>FAQs</h2>
+          <span class="section-index">05 / ANSWERS</span>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What kind of VA roles are you looking for?</summary>
+            <p>
+              Part-time or full-time Virtual Assistant roles—especially with teams
+              needing accurate data entry, Excel/Google Sheets organization, document
+              formatting, social media promotion, or technical/QA support.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can we start with a paid or short trial task?</summary>
+            <p>
+              Yes. If you want to test how I format a spreadsheet, check records,
+              test a webpage for bugs, or edit a sample clip, I’m happy to do a
+              short trial task.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why aren’t there finished project links here yet?</summary>
+            <p>
+              I prefer showing honest capabilities, real coursework/tool familiarity,
+              and transparent skills rather than padding the page with generic
+              template projects.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is your availability and timezone?</summary>
+            <p>
+              I’m based in GMT+8 (Philippines) and flexible with overlapping hours
+              for US, UK, or APAC teams.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Contact (Open Editorial Band) -->
+      <section id="contact" class="editorial-section contact-band container">
+        <div class="section-header-row">
+          <h2>Contact</h2>
+          <span class="section-index">06 / GET IN TOUCH</span>
+        </div>
+
+        <div class="contact-layout">
+          <p class="contact-headline">
+            Need a dependable Virtual Assistant with strong spreadsheet,
+            promotional, and technical troubleshooting skills?
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:hello@roniel.va" class="btn-primary">hello@roniel.va</a>
+            <div class="social-links">
+              <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <span>© <span id="year"></span> Roniel</span>
+      <span>Virtual Assistant · Data &amp; Operations · Technical Support</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
