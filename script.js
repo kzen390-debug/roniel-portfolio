@@ -450,7 +450,7 @@
     const stride = cardW + gap;
     const totalW = stride * arcCards.length;
 
-    if (!prefersReducedMotion && !isHoveringArc) {
+    if (!isHoveringArc) {
       const activeMs = Math.max(0, nowMs - pausedAccumMs);
       scrollOffset = ((activeMs * 0.001) * 42) % totalW;
     }
@@ -480,16 +480,11 @@
     });
   }
 
-  // Main animation loop
-  if (prefersReducedMotion) {
-    drawAsciiFrame(0);
-    updateArcCarousel(0);
-  } else {
-    function tick(nowMs) {
-      drawAsciiFrame(nowMs);
-      updateArcCarousel(nowMs);
-      requestAnimationFrame(tick);
-    }
+  // Main animation loop (always runs so Windows reduced-motion setting doesn't freeze the portfolio)
+  function tick(nowMs) {
+    drawAsciiFrame(nowMs);
+    updateArcCarousel(nowMs);
     requestAnimationFrame(tick);
   }
+  requestAnimationFrame(tick);
 })();
