@@ -315,10 +315,14 @@
 
   const arcCards = [];
   let objectUrls = [];
-  let isHoveringArc = false;
+  let isPausedByClick = false;
+  let isDraggingArc = false;
+  let dragStartX = 0;
+  let dragLastX = 0;
+  let dragMoved = false;
+  let dragVelocity = 0;
   let scrollOffset = 0;
-  let pausedAtMs = 0;
-  let pausedAccumMs = 0;
+  let lastTickMs = performance.now();
 
   if (arcTrack) {
     REEL_SLIDES.forEach((slide, idx) => {
@@ -332,14 +336,17 @@
       const v = document.createElement("video");
       v.loop = true;
       v.muted = true;
+      v.autoplay = true;
       v.playsInline = true;
+      v.preload = "auto";
+      v.setAttribute("muted", "");
+      v.setAttribute("autoplay", "");
+      v.setAttribute("playsinline", "");
+      v.setAttribute("loop", "");
       if (slide.src) {
         v.src = slide.src;
-        v.hidden = false;
-        c.hidden = true;
+        v.load();
         v.play().catch(() => {});
-      } else {
-        v.hidden = true;
       }
 
       const meta = document.createElement("div");
@@ -357,14 +364,21 @@
       });
 
       card.addEventListener("click", () => {
-        if (reelDetailLabel) reelDetailLabel.textContent = `${slide.num} · ${slide.title.toUpperCase()}`;
+        if (dragMoved) return;
+        isPausedByClick = !isPausedByClick;
+        if (reelDetailLabel) {
+          reelDetailLabel.textContent = `${slide.num} · ${slide.title.toUpperCase()}${isPausedByClick ? " (PAUSED)" : ""}`;
+        }
         if (reelDetailText && slide.detail) reelDetailText.textContent = slide.detail;
-        if (!v.hidden && v.src) {
+        if (v.src) {
           if (v.paused) {
             v.play().catch(() => {});
+          } else if (!isPausedByClick) {
+            v.muted = true;
+            card.classList.remove("is-playing-sound");
           } else {
-            v.muted = !v.muted;
-            card.classList.toggle("is-playing-sound", !v.muted);
+            v.muted = false;
+            card.classList.add("is-playing-sound");
           }
         }
       });
@@ -372,16 +386,39 @@
       arcCards.push({ el: card, canvas: c, ctx: c.getContext("2d"), video: v, meta, slide, idx });
     });
 
-    arcViewport?.addEventListener("mouseenter", () => {
-      isHoveringArc = true;
-      pausedAtMs = performance.now();
+    // Smooth pointer drag & inertia + horizontal wheel scroll
+    arcViewport?.addEventListener("pointerdown", (e) => {
+      isDraggingArc = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragLastX = e.clientX;
+      dragVelocity = 0;
     });
-    arcViewport?.addEventListener("mouseleave", () => {
-      if (isHoveringArc && pausedAtMs) {
-        pausedAccumMs += performance.now() - pausedAtMs;
-      }
-      isHoveringArc = false;
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isDraggingArc) return;
+      const dx = e.clientX - dragLastX;
+      if (Math.abs(e.clientX - dragStartX) > 6) dragMoved = true;
+      dragLastX = e.clientX;
+      scrollOffset -= dx;
+      dragVelocity = -dx * 28;
     });
+
+    window.addEventListener("pointerup", () => {
+      isDraggingArc = false;
+    });
+
+    arcViewport?.addEventListener(
+      "wheel",
+      (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+          e.preventDefault();
+          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          scrollOffset += delta * 0.85;
+        }
+      },
+      { passive: false }
+    );
   }
 
   loadMp4Btn?.addEventListener("click", () => mp4Input?.click());
@@ -392,8 +429,6 @@
     arcCards.forEach((item, i) => {
       item.video.pause();
       item.video.removeAttribute("src");
-      item.video.hidden = true;
-      item.canvas.hidden = false;
       item.el.classList.remove("is-playing-sound");
       const titleEl = item.meta.querySelector(".arc-card-title");
       if (titleEl) titleEl.textContent = REEL_SLIDES[i].title;
@@ -417,8 +452,7 @@
       objectUrls.push(url);
       item.video.src = url;
       item.video.muted = true;
-      item.video.hidden = false;
-      item.canvas.hidden = true;
+      item.video.load();
       item.video.play().catch(() => {});
       const titleEl = item.meta.querySelector(".arc-card-title");
       if (titleEl) titleEl.textContent = file.name.replace(/\.[^/.]+$/, "");
@@ -431,7 +465,7 @@
   });
 
   function drawCardLoop(item, t) {
-    if (!item.ctx || item.canvas.hidden) return;
+    if (!item.ctx) return;
     const c = item.canvas;
     const ctx = item.ctx;
     const w = 220;
@@ -439,6 +473,28 @@
     if (c.width !== w || c.height !== h) {
       c.width = w;
       c.height = h;
+    }
+
+    // If a real video is attached and decoded, draw it onto the 4:5 canvas (cover crop)
+    const v = item.video;
+    if (v && v.src && v.readyState >= 2 && v.videoWidth > 0) {
+      if (v.paused && !isPausedByClick) {
+        v.play().catch(() => {});
+      }
+      const vw = v.videoWidth;
+      const vh = v.videoHeight;
+      const targetRatio = w / h;
+      const srcRatio = vw / vh;
+      let sx = 0, sy = 0, sw = vw, sh = vh;
+      if (srcRatio > targetRatio) {
+        sw = vh * targetRatio;
+        sx = (vw - sw) * 0.5;
+      } else {
+        sh = vw / targetRatio;
+        sy = (vh - sh) * 0.5;
+      }
+      ctx.drawImage(v, sx, sy, sw, sh, 0, 0, w, h);
+      return;
     }
 
     ctx.fillStyle = "#0B0C0B";
@@ -514,6 +570,8 @@
 
   function updateArcCarousel(nowMs) {
     if (!arcViewport || !arcCards.length) return;
+    const dt = Math.min(0.1, Math.max(0, (nowMs - lastTickMs) * 0.001));
+    lastTickMs = nowMs;
 
     const vw = arcViewport.clientWidth;
     const cardW = arcCards[0].el.offsetWidth || 216;
@@ -521,10 +579,15 @@
     const stride = cardW + gap;
     const totalW = stride * arcCards.length;
 
-    if (!isHoveringArc) {
-      const activeMs = Math.max(0, nowMs - pausedAccumMs);
-      scrollOffset = ((activeMs * 0.001) * 42) % totalW;
+    if (!isDraggingArc) {
+      if (Math.abs(dragVelocity) > 0.5) {
+        scrollOffset += dragVelocity * dt;
+        dragVelocity *= Math.pow(0.08, dt);
+      } else if (!isPausedByClick) {
+        scrollOffset += dt * 44;
+      }
     }
+    scrollOffset = ((scrollOffset % totalW) + totalW) % totalW;
 
     const t = nowMs * 0.001;
     arcCards.forEach((item, i) => {
