@@ -1,39 +1,20 @@
 (() => {
-  const filterBtns = document.querySelectorAll("[data-design-filter]");
   const designCards = document.querySelectorAll(".design-piece");
   const modal = document.getElementById("design-modal");
   const backdrop = document.getElementById("design-modal-backdrop");
   const closeBtn = document.getElementById("design-modal-close");
   const modalNum = document.getElementById("design-modal-num");
   const modalTitle = document.getElementById("design-modal-title");
-  const modalStage = document.getElementById("design-modal-stage");
+  const modalImg = document.getElementById("design-modal-img");
   const modalDetail = document.getElementById("design-modal-detail");
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const target = btn.dataset.designFilter;
-      designCards.forEach((card) => {
-        const match = target === "all" || card.dataset.category === target;
-        card.hidden = !match;
-      });
-    });
-  });
-
   function openDesignModal(card) {
-    if (!modal || !modalStage) return;
-    const svg = card.querySelector(".design-art svg");
+    if (!modal || !modalImg) return;
     if (modalNum) modalNum.textContent = card.dataset.num || "01";
-    if (modalTitle) modalTitle.textContent = card.dataset.title || "Design Study";
+    if (modalTitle) modalTitle.textContent = card.dataset.title || "Design Sample";
     if (modalDetail) modalDetail.textContent = card.dataset.detail || "";
-    modalStage.innerHTML = "";
-    if (svg) {
-      const clone = svg.cloneNode(true);
-      clone.removeAttribute("width");
-      clone.removeAttribute("height");
-      modalStage.appendChild(clone);
-    }
+    modalImg.src = card.dataset.src || "";
+    modalImg.alt = card.dataset.alt || card.dataset.title || "Design Sample";
     modal.hidden = false;
     document.body.style.overflow = "hidden";
   }
@@ -41,7 +22,10 @@
   function closeDesignModal() {
     if (!modal) return;
     modal.hidden = true;
-    if (modalStage) modalStage.innerHTML = "";
+    if (modalImg) {
+      modalImg.src = "";
+      modalImg.alt = "";
+    }
     document.body.style.overflow = "";
   }
 
