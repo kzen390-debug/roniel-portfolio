@@ -239,10 +239,6 @@
   // =========================================================
   const arcViewport = document.getElementById("arc-carousel");
   const arcTrack = document.getElementById("arc-track");
-  const reelCaption = document.getElementById("showreel-caption");
-  const mp4Input = document.getElementById("mp4-input");
-  const loadMp4Btn = document.getElementById("load-mp4-btn");
-  const resetLoopBtn = document.getElementById("reset-loop-btn");
 
   const REEL_SLIDES = [
     {
@@ -390,6 +386,14 @@
       v.setAttribute("loop", "");
       if (slide.src) {
         v.src = slide.src;
+        v.addEventListener("loadeddata", () => {
+          v.play().catch(() => {});
+        });
+        v.addEventListener("canplay", () => {
+          if (v.paused && (videoModal?.hidden ?? true)) {
+            v.play().catch(() => {});
+          }
+        });
         v.load();
         v.play().catch(() => {});
       }
@@ -488,50 +492,7 @@
     );
   }
 
-  loadMp4Btn?.addEventListener("click", () => mp4Input?.click());
-
-  resetLoopBtn?.addEventListener("click", () => {
-    objectUrls.forEach((u) => URL.revokeObjectURL(u));
-    objectUrls = [];
-    arcCards.forEach((item, i) => {
-      item.video.pause();
-      item.video.removeAttribute("src");
-      item.el.classList.remove("is-playing-sound");
-      const titleEl = item.meta.querySelector(".arc-card-title");
-      if (titleEl) titleEl.textContent = REEL_SLIDES[i].title;
-    });
-    if (resetLoopBtn) resetLoopBtn.hidden = true;
-    if (reelCaption) {
-      reelCaption.textContent =
-        "Hover to pause · Click any card to play/pause · Load your own .mp4/.webm clips into the ribbon.";
-    }
-  });
-
-  mp4Input?.addEventListener("change", (e) => {
-    const files = Array.from(e.target.files || []);
-    if (!files.length) return;
-    objectUrls.forEach((u) => URL.revokeObjectURL(u));
-    objectUrls = [];
-
-    arcCards.forEach((item, i) => {
-      const file = files[i % files.length];
-      const url = URL.createObjectURL(file);
-      objectUrls.push(url);
-      item.video.src = url;
-      item.video.muted = true;
-      item.video.load();
-      item.video.play().catch(() => {});
-      const titleEl = item.meta.querySelector(".arc-card-title");
-      if (titleEl) titleEl.textContent = file.name.replace(/\.[^/.]+$/, "");
-    });
-
-    if (resetLoopBtn) resetLoopBtn.hidden = false;
-    if (reelCaption) {
-      reelCaption.textContent = `Loaded ${files.length} clip(s) into the 3D carousel — click any video to toggle sound.`;
-    }
-  });
-
-  function drawCardLoop(item, t) {
+  function drawCardLoop(item) {
     if (!item.ctx) return;
     const c = item.canvas;
     const ctx = item.ctx;
@@ -542,10 +503,9 @@
       c.height = h;
     }
 
-    // If a real video is attached and decoded, draw it onto the 4:5 canvas (cover crop)
     const v = item.video;
     if (v && v.src && v.readyState >= 2 && v.videoWidth > 0) {
-      if (v.paused && !isPausedByClick) {
+      if (v.paused && (videoModal?.hidden ?? true)) {
         v.play().catch(() => {});
       }
       const vw = v.videoWidth;
@@ -564,75 +524,9 @@
       return;
     }
 
+    // Minimal dark frame while video buffers
     ctx.fillStyle = "#0B0C0B";
     ctx.fillRect(0, 0, w, h);
-
-    // Subtle 1px hairline grid
-    ctx.strokeStyle = "rgba(242, 239, 233, 0.06)";
-    ctx.lineWidth = 1;
-    for (let x = 36; x < w; x += 36) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
-    }
-    for (let y = 36; y < h; y += 36) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
-
-    const mode = item.slide.mode;
-    const phase = t + item.idx * 0.7;
-
-    if (mode === "ops" || mode === "grid") {
-      for (let i = 0; i < 4; i++) {
-        const y = 55 + i * 44;
-        ctx.strokeStyle = "rgba(242, 239, 233, 0.16)";
-        ctx.beginPath();
-        ctx.moveTo(24, y);
-        ctx.lineTo(w - 24, y);
-        ctx.stroke();
-
-        const p = (phase * (0.28 + i * 0.06) + i * 0.25) % 1;
-        const px = 24 + p * (w - 64);
-        ctx.fillStyle = i === 1 ? "#E63B2E" : "#F2EFE9";
-        ctx.fillRect(px, y - 3, 22, 6);
-      }
-    } else if (mode === "edit" || mode === "bars") {
-      const bars = 18;
-      const bw = (w - 48) / bars;
-      for (let i = 0; i < bars; i++) {
-        const amp = 16 + Math.abs(Math.sin(i * 0.55 + phase * 3.4)) * 96;
-        ctx.fillStyle = i % 5 === 0 ? "#E63B2E" : "rgba(242, 239, 233, 0.75)";
-        ctx.fillRect(24 + i * bw, h * 0.48 - amp * 0.5, Math.max(2, bw - 3), amp);
-      }
-    } else if (mode === "pulse") {
-      const cx = w * 0.5;
-      const cy = h * 0.46;
-      for (let r = 1; r <= 3; r++) {
-        const rad = ((phase * 38 + r * 28) % 86) + 10;
-        ctx.strokeStyle = r === 1 ? "rgba(230, 59, 46, 0.75)" : "rgba(242, 239, 233, 0.22)";
-        ctx.beginPath();
-        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-    } else {
-      const chars = " .:-=+*#%@";
-      ctx.font = `500 11px "IBM Plex Mono", monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      for (let y = 26; y < h - 46; y += 18) {
-        for (let x = 22; x < w - 16; x += 16) {
-          const v = (Math.sin(x * 0.04 + phase * 2) + Math.cos(y * 0.04 - phase * 1.5)) * 0.25 + 0.5;
-          const ch = chars[Math.floor(v * (chars.length - 1))];
-          if (ch === " ") continue;
-          ctx.fillStyle = v > 0.76 ? "#E63B2E" : `rgba(242, 239, 233, ${(0.22 + v * 0.55).toFixed(2)})`;
-          ctx.fillText(ch, x, y);
-        }
-      }
-    }
   }
 
   function updateArcCarousel(nowMs) {
@@ -676,9 +570,9 @@
       item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, -50%, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       item.el.style.zIndex = String(Math.round(100 + curveSq * 30));
 
-      // Only draw procedural canvas if within visible ribbon
+      // Only draw canvas if within visible ribbon
       if (Math.abs(x) < vw * 0.75) {
-        drawCardLoop(item, t);
+        drawCardLoop(item);
       }
     });
   }
