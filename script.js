@@ -245,15 +245,15 @@
   const resetLoopBtn = document.getElementById("reset-loop-btn");
 
   const REEL_SLIDES = [
-    { num: "01", title: "Operations Flow", mode: "ops" },
-    { num: "02", title: "Short-Form Edit", mode: "edit" },
-    { num: "03", title: "Excel & Data Audit", mode: "grid" },
-    { num: "04", title: "Promo Social Cut", mode: "bars" },
-    { num: "05", title: "ASCII Kinetic Study", mode: "ascii" },
-    { num: "06", title: "Web QA & Bug Check", mode: "pulse" },
-    { num: "07", title: "File & Asset Sync", mode: "ops" },
-    { num: "08", title: "Timeline Pacing", mode: "edit" },
-    { num: "09", title: "CAD & Logic Study", mode: "ascii" },
+    { num: "01", title: "Short-Form Edit 01", mode: "edit", src: "" },
+    { num: "02", title: "Product Promo Cut", mode: "bars", src: "" },
+    { num: "03", title: "Operations Flow", mode: "ops", src: "" },
+    { num: "04", title: "Reels / TikTok Hook", mode: "edit", src: "" },
+    { num: "05", title: "Excel & Data Audit", mode: "grid", src: "" },
+    { num: "06", title: "Web QA & Bug Check", mode: "pulse", src: "" },
+    { num: "07", title: "ASCII Kinetic Study", mode: "ascii", src: "" },
+    { num: "08", title: "Timeline Pacing", mode: "edit", src: "" },
+    { num: "09", title: "File & Asset Sync", mode: "ops", src: "" },
   ];
 
   const arcCards = [];
@@ -276,7 +276,14 @@
       v.loop = true;
       v.muted = true;
       v.playsInline = true;
-      v.hidden = true;
+      if (slide.src) {
+        v.src = slide.src;
+        v.hidden = false;
+        c.hidden = true;
+        v.play().catch(() => {});
+      } else {
+        v.hidden = true;
+      }
 
       const meta = document.createElement("div");
       meta.className = "arc-card-meta";
@@ -446,7 +453,7 @@
 
     const vw = arcViewport.clientWidth;
     const cardW = arcCards[0].el.offsetWidth || 216;
-    const gap = 14;
+    const gap = Math.max(36, Math.round(cardW * 0.2));
     const stride = cardW + gap;
     const totalW = stride * arcCards.length;
 
@@ -462,16 +469,19 @@
       while (x < -totalW * 0.5) x += totalW;
       while (x > totalW * 0.5) x -= totalW;
 
-      const screenX = vw * 0.5 + x - cardW * 0.5;
-      const u = Math.max(-1.25, Math.min(1.25, x / (vw * 0.5)));
+      const u = Math.max(-1.25, Math.min(1.25, x / (vw * 0.48)));
+      // Slightly wider outer arc spacing so scaled edge cards never crowd neighbors
+      const curvedX = x * (1 + Math.abs(u) * 0.08);
+      const screenX = vw * 0.5 + curvedX - cardW * 0.5;
 
-      // Concave cylindrical arc: center flat & slightly recessed, edges angled inward & flared taller
-      const rotateY = -u * 24;
-      const scale = 0.94 + Math.abs(u) * 0.19;
-      const translateZ = Math.abs(u) * 28;
+      // Stronger concave cylindrical arc: recessed center, deeply angled & flared edges
+      const rotateY = -u * 38;
+      const curveSq = u * u;
+      const scale = 0.84 + curveSq * 0.26;
+      const translateZ = curveSq * 95;
 
       item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, -50%, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-      item.el.style.zIndex = String(Math.round(100 + Math.abs(u) * 20));
+      item.el.style.zIndex = String(Math.round(100 + curveSq * 30));
 
       // Only draw procedural canvas if within visible ribbon
       if (Math.abs(x) < vw * 0.75) {

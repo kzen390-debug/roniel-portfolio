@@ -442,8 +442,8 @@ button {
 .arc-carousel-viewport {
   position: relative;
   width: 100%;
-  height: clamp(330px, 44vw, 430px);
-  perspective: 1100px;
+  height: clamp(360px, 46vw, 470px);
+  perspective: 760px;
   perspective-origin: 50% 50%;
   overflow: hidden;
   display: flex;
