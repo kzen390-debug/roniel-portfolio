@@ -453,7 +453,7 @@
 
     const vw = arcViewport.clientWidth;
     const cardW = arcCards[0].el.offsetWidth || 216;
-    const gap = Math.max(36, Math.round(cardW * 0.2));
+    const gap = 22;
     const stride = cardW + gap;
     const totalW = stride * arcCards.length;
 
@@ -470,14 +470,13 @@
       while (x > totalW * 0.5) x -= totalW;
 
       const u = Math.max(-1.25, Math.min(1.25, x / (vw * 0.48)));
-      // Slightly wider outer arc spacing so scaled edge cards never crowd neighbors
-      const curvedX = x * (1 + Math.abs(u) * 0.08);
+      const curvedX = x * (1 + Math.abs(u) * 0.025);
       const screenX = vw * 0.5 + curvedX - cardW * 0.5;
 
-      // Stronger concave cylindrical arc: recessed center, deeply angled & flared edges
+      // Concave cylindrical arc: recessed center, deeply angled & flared edges
       const rotateY = -u * 38;
       const curveSq = u * u;
-      const scale = 0.84 + curveSq * 0.26;
+      const scale = 0.85 + curveSq * 0.24;
       const translateZ = curveSq * 95;
 
       item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, -50%, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
