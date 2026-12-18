@@ -532,6 +532,32 @@ button {
   text-overflow: ellipsis;
 }
 
+.reel-detail-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.reel-detail-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.reel-detail-text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ash);
+  max-width: 70ch;
+}
+
 /* FAQs */
 .faq-list {
   border-top: 1px solid var(--rule);

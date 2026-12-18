@@ -245,16 +245,73 @@
   const resetLoopBtn = document.getElementById("reset-loop-btn");
 
   const REEL_SLIDES = [
-    { num: "01", title: "Short-Form Edit 01", mode: "edit", src: "" },
-    { num: "02", title: "Product Promo Cut", mode: "bars", src: "" },
-    { num: "03", title: "Operations Flow", mode: "ops", src: "" },
-    { num: "04", title: "Reels / TikTok Hook", mode: "edit", src: "" },
-    { num: "05", title: "Excel & Data Audit", mode: "grid", src: "" },
-    { num: "06", title: "Web QA & Bug Check", mode: "pulse", src: "" },
-    { num: "07", title: "ASCII Kinetic Study", mode: "ascii", src: "" },
-    { num: "08", title: "Timeline Pacing", mode: "edit", src: "" },
-    { num: "09", title: "File & Asset Sync", mode: "ops", src: "" },
+    {
+      num: "01",
+      title: "Short-Form Edit 01",
+      mode: "edit",
+      src: "",
+      detail: "Brief: Raw talking-head clip → Action: Tight jump cuts, kinetic captions & SFX → Result: Ready-to-post 45s Reel/Short.",
+    },
+    {
+      num: "02",
+      title: "Product Promo Cut",
+      mode: "bars",
+      src: "",
+      detail: "Brief: Product photos & specs → Action: Paced promo edit with text callouts → Result: Consistent social ad asset.",
+    },
+    {
+      num: "03",
+      title: "Operations Flow",
+      mode: "ops",
+      src: "",
+      detail: "Brief: Unorganized records & files → Action: Structured folders & daily tracker → Result: Fast lookup & zero missed tasks.",
+    },
+    {
+      num: "04",
+      title: "Reels / TikTok Hook",
+      mode: "edit",
+      src: "",
+      detail: "Brief: Long recording → Action: 3-second visual hook + clean pacing → Result: Higher early-second retention.",
+    },
+    {
+      num: "05",
+      title: "Excel & Data Audit",
+      mode: "grid",
+      src: "",
+      detail: "Brief: Raw CSV/sheet data → Action: Formatting, formulas & error checks → Result: Clean, accurate report.",
+    },
+    {
+      num: "06",
+      title: "Web QA & Bug Check",
+      mode: "pulse",
+      src: "",
+      detail: "Brief: Staging webpage → Action: Cross-viewport testing & bug log → Result: Clear reproduction steps for devs.",
+    },
+    {
+      num: "07",
+      title: "ASCII Kinetic Study",
+      mode: "ascii",
+      src: "",
+      detail: "Brief: Visual rhythm study → Action: Procedural monochrome motion → Result: Lightweight web-native animation.",
+    },
+    {
+      num: "08",
+      title: "Timeline Pacing",
+      mode: "edit",
+      src: "",
+      detail: "Brief: Multi-clip footage → Action: Audio cleanup & beat-matched cuts → Result: Smooth viewer flow.",
+    },
+    {
+      num: "09",
+      title: "File & Asset Sync",
+      mode: "ops",
+      src: "",
+      detail: "Brief: Scattered client assets → Action: Named folders, docs & decks → Result: Instant team handoff.",
+    },
   ];
+
+  const reelDetailLabel = document.querySelector(".reel-detail-label");
+  const reelDetailText = document.getElementById("reel-detail-text");
 
   const arcCards = [];
   let objectUrls = [];
@@ -294,7 +351,14 @@
       card.appendChild(meta);
       arcTrack.appendChild(card);
 
+      card.addEventListener("mouseenter", () => {
+        if (reelDetailLabel) reelDetailLabel.textContent = `${slide.num} · ${slide.title.toUpperCase()}`;
+        if (reelDetailText && slide.detail) reelDetailText.textContent = slide.detail;
+      });
+
       card.addEventListener("click", () => {
+        if (reelDetailLabel) reelDetailLabel.textContent = `${slide.num} · ${slide.title.toUpperCase()}`;
+        if (reelDetailText && slide.detail) reelDetailText.textContent = slide.detail;
         if (!v.hidden && v.src) {
           if (v.paused) {
             v.play().catch(() => {});
