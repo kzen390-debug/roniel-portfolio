@@ -411,49 +411,125 @@ button {
   color: var(--accent);
 }
 
-/* 16:9 Showreel */
+/* Concave 3D Panoramic Video Carousel */
+.showreel-section {
+  overflow: hidden;
+}
+
 .showreel-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.75rem;
 }
 
-.loop-switcher,
 .showreel-upload {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
 }
 
-.showreel-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--rule-strong);
-  background: #070807;
-  overflow: hidden;
+.showreel-caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ash);
+  max-width: 64ch;
 }
 
-.showreel-media {
+.arc-carousel-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(330px, 44vw, 430px);
+  perspective: 1100px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.arc-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.arc-card {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: clamp(190px, 18vw, 236px);
+  aspect-ratio: 4 / 5;
+  background: #101110;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.arc-card:hover,
+.arc-card.is-playing-sound {
+  border-color: var(--accent);
+}
+
+.arc-card canvas,
+.arc-card video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.showreel-media[hidden] {
+.arc-card video[hidden] {
   display: none;
 }
 
-.showreel-caption {
-  margin: 0.85rem 0 0;
+.arc-card-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.2rem 0.85rem 0.75rem;
+  background: linear-gradient(to top, rgba(10, 11, 10, 0.92), transparent);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.arc-card-num {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ash);
-  max-width: 70ch;
+  font-size: 0.68rem;
+  color: var(--accent);
+}
+
+.arc-card-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* FAQs */

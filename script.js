@@ -235,182 +235,259 @@
   }
 
   // =========================================================
-  // 2. 16:9 SHOWREEL PROCEDURAL CANVAS + LOCAL MP4 LOADER
+  // 2. CONCAVE 3D PANORAMIC VIDEO CAROUSEL + MULTI-MP4 LOADER
   // =========================================================
-  const reelCanvas = document.getElementById("showreel-canvas");
-  const reelCtx = reelCanvas?.getContext("2d");
-  const reelVideo = document.getElementById("showreel-video");
+  const arcViewport = document.getElementById("arc-carousel");
+  const arcTrack = document.getElementById("arc-track");
   const reelCaption = document.getElementById("showreel-caption");
   const mp4Input = document.getElementById("mp4-input");
   const loadMp4Btn = document.getElementById("load-mp4-btn");
   const resetLoopBtn = document.getElementById("reset-loop-btn");
 
-  let activeLoop = "ops";
-  let videoLoaded = false;
-  let activeObjectUrl = null;
+  const REEL_SLIDES = [
+    { num: "01", title: "Operations Flow", mode: "ops" },
+    { num: "02", title: "Short-Form Edit", mode: "edit" },
+    { num: "03", title: "Excel & Data Audit", mode: "grid" },
+    { num: "04", title: "Promo Social Cut", mode: "bars" },
+    { num: "05", title: "ASCII Kinetic Study", mode: "ascii" },
+    { num: "06", title: "Web QA & Bug Check", mode: "pulse" },
+    { num: "07", title: "File & Asset Sync", mode: "ops" },
+    { num: "08", title: "Timeline Pacing", mode: "edit" },
+    { num: "09", title: "CAD & Logic Study", mode: "ascii" },
+  ];
 
-  const LOOP_CAPTIONS = {
-    ops: "Live procedural loop: Operations Flow — inbox triage, calendar blocks, and task routing.",
-    edit: "Live procedural loop: Short-Form Edit Rhythm — timeline cuts, hook pacing, and caption cadence.",
-    ascii: "Live procedural loop: ASCII Field — kinetic monochrome study.",
-  };
+  const arcCards = [];
+  let objectUrls = [];
+  let isHoveringArc = false;
+  let scrollOffset = 0;
+  let pausedAtMs = 0;
+  let pausedAccumMs = 0;
 
-  document.querySelectorAll("[data-loop]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document
-        .querySelectorAll("[data-loop]")
-        .forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeLoop = btn.dataset.loop;
-      if (videoLoaded) showProceduralMode();
-      if (reelCaption) reelCaption.textContent = LOOP_CAPTIONS[activeLoop];
-      if (prefersReducedMotion) drawShowreelFrame(0);
+  if (arcTrack) {
+    REEL_SLIDES.forEach((slide, idx) => {
+      const card = document.createElement("div");
+      card.className = "arc-card";
+      card.dataset.mode = slide.mode;
+
+      const c = document.createElement("canvas");
+      c.width = 220;
+      c.height = 275;
+      const v = document.createElement("video");
+      v.loop = true;
+      v.muted = true;
+      v.playsInline = true;
+      v.hidden = true;
+
+      const meta = document.createElement("div");
+      meta.className = "arc-card-meta";
+      meta.innerHTML = `<span class="arc-card-num">${slide.num}</span><span class="arc-card-title">${slide.title}</span>`;
+
+      card.appendChild(c);
+      card.appendChild(v);
+      card.appendChild(meta);
+      arcTrack.appendChild(card);
+
+      card.addEventListener("click", () => {
+        if (!v.hidden && v.src) {
+          if (v.paused) {
+            v.play().catch(() => {});
+          } else {
+            v.muted = !v.muted;
+            card.classList.toggle("is-playing-sound", !v.muted);
+          }
+        }
+      });
+
+      arcCards.push({ el: card, canvas: c, ctx: c.getContext("2d"), video: v, meta, slide, idx });
     });
-  });
 
-  function showProceduralMode() {
-    videoLoaded = false;
-    if (reelVideo) {
-      reelVideo.pause();
-      reelVideo.hidden = true;
-    }
-    if (reelCanvas) reelCanvas.hidden = false;
-    if (resetLoopBtn) resetLoopBtn.hidden = true;
-    if (reelCaption) reelCaption.textContent = LOOP_CAPTIONS[activeLoop];
+    arcViewport?.addEventListener("mouseenter", () => {
+      isHoveringArc = true;
+      pausedAtMs = performance.now();
+    });
+    arcViewport?.addEventListener("mouseleave", () => {
+      if (isHoveringArc && pausedAtMs) {
+        pausedAccumMs += performance.now() - pausedAtMs;
+      }
+      isHoveringArc = false;
+    });
   }
 
   loadMp4Btn?.addEventListener("click", () => mp4Input?.click());
-  resetLoopBtn?.addEventListener("click", showProceduralMode);
 
-  mp4Input?.addEventListener("change", (e) => {
-    const file = e.target.files?.[0];
-    if (!file || !reelVideo) return;
-    if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
-    activeObjectUrl = URL.createObjectURL(file);
-    reelVideo.src = activeObjectUrl;
-    reelVideo.hidden = false;
-    if (reelCanvas) reelCanvas.hidden = true;
-    if (resetLoopBtn) resetLoopBtn.hidden = false;
-    videoLoaded = true;
-    if (reelCaption) reelCaption.textContent = `Loaded local clip: ${file.name}`;
-    reelVideo.play().catch(() => {});
+  resetLoopBtn?.addEventListener("click", () => {
+    objectUrls.forEach((u) => URL.revokeObjectURL(u));
+    objectUrls = [];
+    arcCards.forEach((item, i) => {
+      item.video.pause();
+      item.video.removeAttribute("src");
+      item.video.hidden = true;
+      item.canvas.hidden = false;
+      item.el.classList.remove("is-playing-sound");
+      const titleEl = item.meta.querySelector(".arc-card-title");
+      if (titleEl) titleEl.textContent = REEL_SLIDES[i].title;
+    });
+    if (resetLoopBtn) resetLoopBtn.hidden = true;
+    if (reelCaption) {
+      reelCaption.textContent =
+        "Hover to pause · Click any card to play/pause · Load your own .mp4/.webm clips into the ribbon.";
+    }
   });
 
-  function drawShowreelFrame(nowMs) {
-    if (!reelCtx || !reelCanvas || videoLoaded) return;
-    const rect = reelCanvas.parentElement.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(320, Math.floor(rect.width));
-    const h = Math.max(180, Math.floor(rect.height));
+  mp4Input?.addEventListener("change", (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    objectUrls.forEach((u) => URL.revokeObjectURL(u));
+    objectUrls = [];
 
-    if (reelCanvas.width !== w * dpr || reelCanvas.height !== h * dpr) {
-      reelCanvas.width = w * dpr;
-      reelCanvas.height = h * dpr;
+    arcCards.forEach((item, i) => {
+      const file = files[i % files.length];
+      const url = URL.createObjectURL(file);
+      objectUrls.push(url);
+      item.video.src = url;
+      item.video.muted = true;
+      item.video.hidden = false;
+      item.canvas.hidden = true;
+      item.video.play().catch(() => {});
+      const titleEl = item.meta.querySelector(".arc-card-title");
+      if (titleEl) titleEl.textContent = file.name.replace(/\.[^/.]+$/, "");
+    });
+
+    if (resetLoopBtn) resetLoopBtn.hidden = false;
+    if (reelCaption) {
+      reelCaption.textContent = `Loaded ${files.length} clip(s) into the 3D carousel — click any video to toggle sound.`;
+    }
+  });
+
+  function drawCardLoop(item, t) {
+    if (!item.ctx || item.canvas.hidden) return;
+    const c = item.canvas;
+    const ctx = item.ctx;
+    const w = 220;
+    const h = 275;
+    if (c.width !== w || c.height !== h) {
+      c.width = w;
+      c.height = h;
+    }
+
+    ctx.fillStyle = "#0B0C0B";
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle 1px hairline grid
+    ctx.strokeStyle = "rgba(242, 239, 233, 0.06)";
+    ctx.lineWidth = 1;
+    for (let x = 36; x < w; x += 36) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = 36; y < h; y += 36) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+
+    const mode = item.slide.mode;
+    const phase = t + item.idx * 0.7;
+
+    if (mode === "ops" || mode === "grid") {
+      for (let i = 0; i < 4; i++) {
+        const y = 55 + i * 44;
+        ctx.strokeStyle = "rgba(242, 239, 233, 0.16)";
+        ctx.beginPath();
+        ctx.moveTo(24, y);
+        ctx.lineTo(w - 24, y);
+        ctx.stroke();
+
+        const p = (phase * (0.28 + i * 0.06) + i * 0.25) % 1;
+        const px = 24 + p * (w - 64);
+        ctx.fillStyle = i === 1 ? "#E63B2E" : "#F2EFE9";
+        ctx.fillRect(px, y - 3, 22, 6);
+      }
+    } else if (mode === "edit" || mode === "bars") {
+      const bars = 18;
+      const bw = (w - 48) / bars;
+      for (let i = 0; i < bars; i++) {
+        const amp = 16 + Math.abs(Math.sin(i * 0.55 + phase * 3.4)) * 96;
+        ctx.fillStyle = i % 5 === 0 ? "#E63B2E" : "rgba(242, 239, 233, 0.75)";
+        ctx.fillRect(24 + i * bw, h * 0.48 - amp * 0.5, Math.max(2, bw - 3), amp);
+      }
+    } else if (mode === "pulse") {
+      const cx = w * 0.5;
+      const cy = h * 0.46;
+      for (let r = 1; r <= 3; r++) {
+        const rad = ((phase * 38 + r * 28) % 86) + 10;
+        ctx.strokeStyle = r === 1 ? "rgba(230, 59, 46, 0.75)" : "rgba(242, 239, 233, 0.22)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else {
+      const chars = " .:-=+*#%@";
+      ctx.font = `500 11px "IBM Plex Mono", monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let y = 26; y < h - 46; y += 18) {
+        for (let x = 22; x < w - 16; x += 16) {
+          const v = (Math.sin(x * 0.04 + phase * 2) + Math.cos(y * 0.04 - phase * 1.5)) * 0.25 + 0.5;
+          const ch = chars[Math.floor(v * (chars.length - 1))];
+          if (ch === " ") continue;
+          ctx.fillStyle = v > 0.76 ? "#E63B2E" : `rgba(242, 239, 233, ${(0.22 + v * 0.55).toFixed(2)})`;
+          ctx.fillText(ch, x, y);
+        }
+      }
+    }
+  }
+
+  function updateArcCarousel(nowMs) {
+    if (!arcViewport || !arcCards.length) return;
+
+    const vw = arcViewport.clientWidth;
+    const cardW = arcCards[0].el.offsetWidth || 216;
+    const gap = 14;
+    const stride = cardW + gap;
+    const totalW = stride * arcCards.length;
+
+    if (!prefersReducedMotion && !isHoveringArc) {
+      const activeMs = Math.max(0, nowMs - pausedAccumMs);
+      scrollOffset = ((activeMs * 0.001) * 42) % totalW;
     }
 
     const t = nowMs * 0.001;
-    reelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    reelCtx.fillStyle = "#070807";
-    reelCtx.fillRect(0, 0, w, h);
+    arcCards.forEach((item, i) => {
+      let x = i * stride - scrollOffset;
+      // Wrap seamlessly around the ribbon center
+      while (x < -totalW * 0.5) x += totalW;
+      while (x > totalW * 0.5) x -= totalW;
 
-    // Subtle hairline grid
-    reelCtx.strokeStyle = "rgba(242, 239, 233, 0.07)";
-    reelCtx.lineWidth = 1;
-    const gridStep = 48;
-    for (let x = gridStep; x < w; x += gridStep) {
-      reelCtx.beginPath();
-      reelCtx.moveTo(x, 0);
-      reelCtx.lineTo(x, h);
-      reelCtx.stroke();
-    }
-    for (let y = gridStep; y < h; y += gridStep) {
-      reelCtx.beginPath();
-      reelCtx.moveTo(0, y);
-      reelCtx.lineTo(w, y);
-      reelCtx.stroke();
-    }
+      const screenX = vw * 0.5 + x - cardW * 0.5;
+      const u = Math.max(-1.25, Math.min(1.25, x / (vw * 0.5)));
 
-    if (activeLoop === "ops") {
-      // Operations Flow: 3 horizontal lanes with kinetic packets
-      const lanes = [h * 0.3, h * 0.5, h * 0.7];
-      const labels = ["INBOX TRIAGE", "CALENDAR SYNC", "ASSET ROUTING"];
-      reelCtx.font = `500 11px "IBM Plex Mono", monospace`;
+      // Concave cylindrical arc: center flat & slightly recessed, edges angled inward & flared taller
+      const rotateY = -u * 24;
+      const scale = 0.94 + Math.abs(u) * 0.19;
+      const translateZ = Math.abs(u) * 28;
 
-      lanes.forEach((ly, i) => {
-        reelCtx.strokeStyle = "rgba(242, 239, 233, 0.16)";
-        reelCtx.beginPath();
-        reelCtx.moveTo(w * 0.1, ly);
-        reelCtx.lineTo(w * 0.9, ly);
-        reelCtx.stroke();
+      item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, -50%, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      item.el.style.zIndex = String(Math.round(100 + Math.abs(u) * 20));
 
-        reelCtx.fillStyle = "rgba(156, 153, 144, 0.9)";
-        reelCtx.fillText(labels[i], w * 0.1, ly - 12);
-
-        const progress = ((t * (0.28 + i * 0.07) + i * 0.33) % 1);
-        const px = w * 0.1 + progress * (w * 0.8);
-        reelCtx.fillStyle = i === 1 ? "#E63B2E" : "#F2EFE9";
-        reelCtx.fillRect(px - 18, ly - 4, 36, 8);
-      });
-    } else if (activeLoop === "edit") {
-      // Short-Form Edit Rhythm: timeline clips + playhead + audio bars
-      const barCount = 36;
-      const barW = (w * 0.76) / barCount;
-      const baseX = w * 0.12;
-      const centerY = h * 0.48;
-
-      for (let i = 0; i < barCount; i++) {
-        const amp =
-          18 +
-          Math.abs(Math.sin(i * 0.55 + t * 4.2) * Math.cos(i * 0.25 - t * 2.1)) *
-            (h * 0.24);
-        const x = baseX + i * barW;
-        reelCtx.fillStyle = i % 7 === 0 ? "#E63B2E" : "rgba(242, 239, 233, 0.78)";
-        reelCtx.fillRect(x, centerY - amp * 0.5, Math.max(2, barW - 4), amp);
+      // Only draw procedural canvas if within visible ribbon
+      if (Math.abs(x) < vw * 0.75) {
+        drawCardLoop(item, t);
       }
-
-      // Sweeping playhead
-      const playX = baseX + ((t * 0.24) % 1) * (w * 0.76);
-      reelCtx.strokeStyle = "#E63B2E";
-      reelCtx.lineWidth = 1.5;
-      reelCtx.beginPath();
-      reelCtx.moveTo(playX, h * 0.16);
-      reelCtx.lineTo(playX, h * 0.84);
-      reelCtx.stroke();
-
-      reelCtx.font = `500 11px "IBM Plex Mono", monospace`;
-      reelCtx.fillStyle = "#F2EFE9";
-      reelCtx.fillText("TIMELINE · 60FPS CUT RHYTHM", baseX, h * 0.16);
-    } else {
-      // ASCII Field study
-      const chars = " .:-=+*#%@";
-      const step = 18;
-      reelCtx.font = `500 12px "IBM Plex Mono", monospace`;
-      reelCtx.textAlign = "center";
-      reelCtx.textBaseline = "middle";
-      for (let y = 24; y < h - 16; y += step) {
-        for (let x = 24; x < w - 16; x += step) {
-          const v =
-            (Math.sin(x * 0.025 + t * 2.2) + Math.cos(y * 0.03 - t * 1.7)) * 0.25 +
-            0.5;
-          const ch = chars[Math.floor(v * (chars.length - 1))];
-          if (ch === " ") continue;
-          reelCtx.fillStyle =
-            v > 0.78 ? "#E63B2E" : `rgba(242, 239, 233, ${(0.25 + v * 0.65).toFixed(2)})`;
-          reelCtx.fillText(ch, x, y);
-        }
-      }
-      reelCtx.textAlign = "left";
-    }
+    });
   }
 
   // Main animation loop
   if (prefersReducedMotion) {
     drawAsciiFrame(0);
-    drawShowreelFrame(0);
+    updateArcCarousel(0);
   } else {
     function tick(nowMs) {
       drawAsciiFrame(nowMs);
-      drawShowreelFrame(nowMs);
+      updateArcCarousel(nowMs);
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);

@@ -144,55 +144,39 @@
         </div>
       </section>
 
-      <!-- Embedded 16:9 Showreel Player -->
-      <section id="showreel" class="editorial-section container">
-        <div class="section-header-row">
-          <h2>Showreel</h2>
-          <span class="section-index">02 / 16:9 LOOP &amp; MP4</span>
-        </div>
-
-        <div class="showreel-bar">
-          <div class="loop-switcher" role="group" aria-label="Showreel visual loops">
-            <button type="button" class="ctrl-btn active" data-loop="ops">
-              Operations Flow
-            </button>
-            <button type="button" class="ctrl-btn" data-loop="edit">
-              Short-Form Edit Rhythm
-            </button>
-            <button type="button" class="ctrl-btn" data-loop="ascii">
-              ASCII Field
-            </button>
+      <!-- Concave 3D Panoramic Video Carousel Showreel -->
+      <section id="showreel" class="editorial-section showreel-section">
+        <div class="container">
+          <div class="section-header-row">
+            <h2>Showreel</h2>
+            <span class="section-index">02 / VIDEO CAROUSEL</span>
           </div>
 
-          <div class="showreel-upload">
-            <input
-              type="file"
-              id="mp4-input"
-              accept="video/mp4,video/webm"
-              hidden
-            />
-            <button type="button" id="load-mp4-btn" class="ctrl-btn">
-              Load MP4
-            </button>
-            <button type="button" id="reset-loop-btn" class="ctrl-btn" hidden>
-              Back to Loops
-            </button>
+          <div class="showreel-bar">
+            <p class="showreel-caption" id="showreel-caption">
+              Hover to pause · Click any card to play/pause · Load your own .mp4/.webm clips into the ribbon.
+            </p>
+            <div class="showreel-upload">
+              <input
+                type="file"
+                id="mp4-input"
+                accept="video/mp4,video/webm"
+                multiple
+                hidden
+              />
+              <button type="button" id="load-mp4-btn" class="ctrl-btn">
+                Load Videos (.mp4)
+              </button>
+              <button type="button" id="reset-loop-btn" class="ctrl-btn" hidden>
+                Reset to Loops
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="showreel-frame">
-          <canvas id="showreel-canvas" class="showreel-media"></canvas>
-          <video
-            id="showreel-video"
-            class="showreel-media"
-            controls
-            playsinline
-            hidden
-          ></video>
+        <div class="arc-carousel-viewport" id="arc-carousel" aria-label="Video showreel carousel">
+          <div class="arc-track" id="arc-track"></div>
         </div>
-        <p class="showreel-caption" id="showreel-caption">
-          Live procedural loop: Operations Flow — load your own .mp4 or .webm clip anytime to preview it in 16:9.
-        </p>
       </section>
 
       <!-- Capabilities & Focus (Editorial Index Rows) -->
