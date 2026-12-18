@@ -370,10 +370,20 @@
           reelDetailLabel.textContent = `${slide.num} · ${slide.title.toUpperCase()}${isPausedByClick ? " (PAUSED)" : ""}`;
         }
         if (reelDetailText && slide.detail) reelDetailText.textContent = slide.detail;
+
+        // Always mute all other cards first
+        arcCards.forEach((other) => {
+          if (other.el !== card) {
+            other.video.muted = true;
+            other.el.classList.remove("is-playing-sound");
+          }
+        });
+
         if (v.src) {
           if (v.paused) {
             v.play().catch(() => {});
-          } else if (!isPausedByClick) {
+          }
+          if (!isPausedByClick) {
             v.muted = true;
             card.classList.remove("is-playing-sound");
           } else {
@@ -385,6 +395,28 @@
 
       arcCards.push({ el: card, canvas: c, ctx: c.getContext("2d"), video: v, meta, slide, idx });
     });
+
+    // Auto-resume carousel and mute audio when user scrolls away from Showreel
+    if ("IntersectionObserver" in window && arcViewport) {
+      const reelVisibilityObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting && isPausedByClick) {
+              isPausedByClick = false;
+              arcCards.forEach((item) => {
+                item.video.muted = true;
+                item.el.classList.remove("is-playing-sound");
+              });
+              if (reelDetailLabel) {
+                reelDetailLabel.textContent = reelDetailLabel.textContent.replace(" (PAUSED)", "");
+              }
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      reelVisibilityObserver.observe(arcViewport);
+    }
 
     // Smooth pointer drag & inertia + horizontal wheel scroll
     arcViewport?.addEventListener("pointerdown", (e) => {
