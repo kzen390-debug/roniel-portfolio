@@ -254,10 +254,10 @@
     },
     {
       num: "02",
-      title: "Short-Form Edit",
+      title: "Talking-Head Podcast",
       mode: "edit",
-      src: "",
-      detail: "Brief: Raw talking-head clip → Action: Tight jump cuts, kinetic captions & SFX → Result: Ready-to-post 45s Reel/Short.",
+      src: "videos/talking-head-podcast.mp4",
+      detail: "Brief: Long podcast interview → Action: Multi-cam cuts, 01–04 topic cards & word-by-word captions → Result: High-retention 23s vertical clip.",
     },
     {
       num: "03",
