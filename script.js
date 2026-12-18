@@ -125,10 +125,11 @@
   let bgWidth = 0;
   let bgHeight = 0;
   let bgDpr = 1;
+  let lastBgDrawMs = 0;
 
   function resizeBg() {
     if (!bgCanvas) return;
-    bgDpr = Math.min(window.devicePixelRatio || 1, 2);
+    bgDpr = Math.min(window.devicePixelRatio || 1, 1.5);
     bgWidth = window.innerWidth;
     bgHeight = window.innerHeight;
     bgCanvas.width = Math.floor(bgWidth * bgDpr);
@@ -137,17 +138,19 @@
 
   window.addEventListener("resize", () => {
     resizeBg();
-    if (prefersReducedMotion) drawAsciiFrame(0);
   });
   resizeBg();
 
   function drawAsciiFrame(nowMs) {
     if (!bgCtx || !bgWidth || !bgHeight) return;
+    // Cap ASCII background to ~24fps to keep main thread fast
+    if (nowMs - lastBgDrawMs < 42) return;
+    lastBgDrawMs = nowMs;
 
     const time = nowMs * 0.001;
     const chars = CHARSETS[activeCharset] || CHARSETS.classic;
-    const cellW = bgWidth < 640 ? 15 : 17;
-    const cellH = bgWidth < 640 ? 20 : 22;
+    const cellW = bgWidth < 640 ? 20 : 22;
+    const cellH = bgWidth < 640 ? 24 : 26;
 
     bgCtx.setTransform(bgDpr, 0, 0, bgDpr, 0, 0);
     bgCtx.clearRect(0, 0, bgWidth, bgHeight);
@@ -377,25 +380,13 @@
       const v = document.createElement("video");
       v.loop = true;
       v.muted = true;
-      v.autoplay = true;
       v.playsInline = true;
-      v.preload = "auto";
+      v.preload = "metadata";
       v.setAttribute("muted", "");
-      v.setAttribute("autoplay", "");
       v.setAttribute("playsinline", "");
       v.setAttribute("loop", "");
       if (slide.src) {
         v.src = slide.src;
-        v.addEventListener("loadeddata", () => {
-          v.play().catch(() => {});
-        });
-        v.addEventListener("canplay", () => {
-          if (v.paused && (videoModal?.hidden ?? true)) {
-            v.play().catch(() => {});
-          }
-        });
-        v.load();
-        v.play().catch(() => {});
       }
 
       const meta = document.createElement("div");
@@ -492,7 +483,9 @@
     );
   }
 
-  function drawCardLoop(item) {
+  let lastVideoBlitMs = 0;
+
+  function drawCardLoop(item, shouldBlit) {
     if (!item.ctx) return;
     const c = item.canvas;
     const ctx = item.ctx;
@@ -504,24 +497,27 @@
     }
 
     const v = item.video;
-    if (v && v.src && v.readyState >= 2 && v.videoWidth > 0) {
+    if (v && v.src) {
       if (v.paused && (videoModal?.hidden ?? true)) {
         v.play().catch(() => {});
       }
-      const vw = v.videoWidth;
-      const vh = v.videoHeight;
-      const targetRatio = w / h;
-      const srcRatio = vw / vh;
-      let sx = 0, sy = 0, sw = vw, sh = vh;
-      if (srcRatio > targetRatio) {
-        sw = vh * targetRatio;
-        sx = (vw - sw) * 0.5;
-      } else {
-        sh = vw / targetRatio;
-        sy = (vh - sh) * 0.5;
+      if (v.readyState >= 2 && v.videoWidth > 0) {
+        if (!shouldBlit) return;
+        const vw = v.videoWidth;
+        const vh = v.videoHeight;
+        const targetRatio = w / h;
+        const srcRatio = vw / vh;
+        let sx = 0, sy = 0, sw = vw, sh = vh;
+        if (srcRatio > targetRatio) {
+          sw = vh * targetRatio;
+          sx = (vw - sw) * 0.5;
+        } else {
+          sh = vw / targetRatio;
+          sy = (vh - sh) * 0.5;
+        }
+        ctx.drawImage(v, sx, sy, sw, sh, 0, 0, w, h);
+        return;
       }
-      ctx.drawImage(v, sx, sy, sw, sh, 0, 0, w, h);
-      return;
     }
 
     // Minimal dark frame while video buffers
@@ -529,10 +525,28 @@
     ctx.fillRect(0, 0, w, h);
   }
 
+  let isReelInView = true;
+  if ("IntersectionObserver" in window && arcViewport) {
+    const perfObserver = new IntersectionObserver(
+      (entries) => {
+        isReelInView = entries[0]?.isIntersecting ?? true;
+        if (!isReelInView) {
+          arcCards.forEach((item) => {
+            if (!item.video.paused) item.video.pause();
+          });
+        }
+      },
+      { threshold: 0.05 }
+    );
+    perfObserver.observe(arcViewport);
+  }
+
   function updateArcCarousel(nowMs) {
     if (!arcViewport || !arcCards.length) return;
     const dt = Math.min(0.1, Math.max(0, (nowMs - lastTickMs) * 0.001));
     lastTickMs = nowMs;
+
+    if (!isReelInView) return;
 
     const vw = arcViewport.clientWidth;
     const cardW = arcCards[0].el.offsetWidth || 216;
@@ -550,7 +564,10 @@
     }
     scrollOffset = ((scrollOffset % totalW) + totalW) % totalW;
 
-    const t = nowMs * 0.001;
+    // Cap video canvas blits to ~30fps (all source clips are 30fps)
+    const shouldBlit = nowMs - lastVideoBlitMs >= 33;
+    if (shouldBlit) lastVideoBlitMs = nowMs;
+
     arcCards.forEach((item, i) => {
       let x = i * stride - scrollOffset;
       // Wrap seamlessly around the ribbon center
@@ -570,9 +587,11 @@
       item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, -50%, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       item.el.style.zIndex = String(Math.round(100 + curveSq * 30));
 
-      // Only draw canvas if within visible ribbon
-      if (Math.abs(x) < vw * 0.75) {
-        drawCardLoop(item);
+      // Only play & draw videos currently inside the visible ribbon; pause offscreen ones
+      if (Math.abs(x) < vw * 0.68) {
+        drawCardLoop(item, shouldBlit);
+      } else if (!item.video.paused) {
+        item.video.pause();
       }
     });
   }
