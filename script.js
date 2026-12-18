@@ -324,6 +324,7 @@
     isPausedByClick = true;
     arcCards.forEach((other) => {
       other.video.muted = true;
+      if (!other.video.paused) other.video.pause();
       other.el.classList.remove("is-playing-sound");
     });
     if (modalNum) modalNum.textContent = slide.num;
@@ -485,7 +486,7 @@
 
   let lastVideoBlitMs = 0;
 
-  function drawCardLoop(item, shouldBlit) {
+  function drawCardLoop(item, shouldBlit, shouldPlay) {
     if (!item.ctx) return;
     const c = item.canvas;
     const ctx = item.ctx;
@@ -498,11 +499,13 @@
 
     const v = item.video;
     if (v && v.src) {
-      if (v.paused && (videoModal?.hidden ?? true)) {
+      if (shouldPlay && v.paused && (videoModal?.hidden ?? true)) {
         v.play().catch(() => {});
+      } else if (!shouldPlay && !v.paused && item.hasDrawnFrame) {
+        v.pause();
       }
       if (v.readyState >= 2 && v.videoWidth > 0) {
-        if (!shouldBlit) return;
+        if (!shouldBlit && item.hasDrawnFrame) return;
         const vw = v.videoWidth;
         const vh = v.videoHeight;
         const targetRatio = w / h;
@@ -516,13 +519,16 @@
           sy = (vh - sh) * 0.5;
         }
         ctx.drawImage(v, sx, sy, sw, sh, 0, 0, w, h);
+        item.hasDrawnFrame = true;
         return;
       }
     }
 
     // Minimal dark frame while video buffers
-    ctx.fillStyle = "#0B0C0B";
-    ctx.fillRect(0, 0, w, h);
+    if (!item.hasDrawnFrame) {
+      ctx.fillStyle = "#0B0C0B";
+      ctx.fillRect(0, 0, w, h);
+    }
   }
 
   let isReelInView = true;
@@ -587,17 +593,23 @@
       item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, -50%, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       item.el.style.zIndex = String(Math.round(100 + curveSq * 30));
 
-      // Only play & draw videos currently inside the visible ribbon; pause offscreen ones
+      // Only actively play the 2-3 center cards; outer cards keep their decoded poster frame
       if (Math.abs(x) < vw * 0.68) {
-        drawCardLoop(item, shouldBlit);
+        const isCenterFocus = Math.abs(x) < stride * 1.15;
+        drawCardLoop(item, shouldBlit, isCenterFocus);
       } else if (!item.video.paused) {
         item.video.pause();
       }
     });
   }
 
-  // Main animation loop (always runs so Windows reduced-motion setting doesn't freeze the portfolio)
+  // Main animation loop (pauses background rendering while video modal is open)
   function tick(nowMs) {
+    if (videoModal && !videoModal.hidden) {
+      lastTickMs = nowMs;
+      requestAnimationFrame(tick);
+      return;
+    }
     drawAsciiFrame(nowMs);
     updateArcCarousel(nowMs);
     requestAnimationFrame(tick);

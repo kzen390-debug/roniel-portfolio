@@ -578,8 +578,7 @@ button {
 .video-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10, 11, 10, 0.88);
-  backdrop-filter: blur(8px);
+  background: rgba(10, 11, 10, 0.94);
 }
 
 .video-modal-panel {
