@@ -312,6 +312,51 @@
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
   const reelDetailText = document.getElementById("reel-detail-text");
+  const videoModal = document.getElementById("video-modal");
+  const videoModalBackdrop = document.getElementById("video-modal-backdrop");
+  const videoModalClose = document.getElementById("video-modal-close");
+  const modalVideo = document.getElementById("modal-video");
+  const modalNum = document.getElementById("modal-num");
+  const modalTitle = document.getElementById("modal-title");
+  const modalDetail = document.getElementById("modal-detail");
+
+  function openVideoModal(slide, videoSrc) {
+    if (!videoModal || !modalVideo || !videoSrc) return;
+    isPausedByClick = true;
+    arcCards.forEach((other) => {
+      other.video.muted = true;
+      other.el.classList.remove("is-playing-sound");
+    });
+    if (modalNum) modalNum.textContent = slide.num;
+    if (modalTitle) modalTitle.textContent = slide.title;
+    if (modalDetail) modalDetail.textContent = slide.detail || "";
+    modalVideo.src = videoSrc;
+    modalVideo.muted = false;
+    videoModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalVideo.play().catch(() => {});
+  }
+
+  function closeVideoModal() {
+    if (!videoModal || !modalVideo) return;
+    modalVideo.pause();
+    modalVideo.removeAttribute("src");
+    modalVideo.load();
+    videoModal.hidden = true;
+    document.body.style.overflow = "";
+    isPausedByClick = false;
+    if (reelDetailLabel) {
+      reelDetailLabel.textContent = reelDetailLabel.textContent.replace(" (PAUSED)", "");
+    }
+  }
+
+  videoModalClose?.addEventListener("click", closeVideoModal);
+  videoModalBackdrop?.addEventListener("click", closeVideoModal);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && videoModal && !videoModal.hidden) {
+      closeVideoModal();
+    }
+  });
 
   const arcCards = [];
   let objectUrls = [];
@@ -365,31 +410,21 @@
 
       card.addEventListener("click", () => {
         if (dragMoved) return;
-        isPausedByClick = !isPausedByClick;
         if (reelDetailLabel) {
-          reelDetailLabel.textContent = `${slide.num} · ${slide.title.toUpperCase()}${isPausedByClick ? " (PAUSED)" : ""}`;
+          reelDetailLabel.textContent = `${slide.num} · ${slide.title.toUpperCase()}`;
         }
         if (reelDetailText && slide.detail) reelDetailText.textContent = slide.detail;
 
-        // Always mute all other cards first
-        arcCards.forEach((other) => {
-          if (other.el !== card) {
-            other.video.muted = true;
-            other.el.classList.remove("is-playing-sound");
-          }
-        });
-
-        if (v.src) {
-          if (v.paused) {
-            v.play().catch(() => {});
-          }
-          if (!isPausedByClick) {
-            v.muted = true;
-            card.classList.remove("is-playing-sound");
-          } else {
-            v.muted = false;
-            card.classList.add("is-playing-sound");
-          }
+        const currentSrc = v.currentSrc || v.src || slide.src;
+        if (currentSrc) {
+          openVideoModal(
+            {
+              num: slide.num,
+              title: meta.querySelector(".arc-card-title")?.textContent || slide.title,
+              detail: slide.detail,
+            },
+            currentSrc
+          );
         }
       });
 

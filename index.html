@@ -154,7 +154,7 @@
 
           <div class="showreel-bar">
             <p class="showreel-caption" id="showreel-caption">
-              Drag to scrub · Click any card to pause &amp; toggle sound · Auto-resumes when you scroll past.
+              Drag to scrub · Click any video to open full player · Auto-resumes when closed.
             </p>
             <div class="showreel-upload">
               <input
@@ -352,6 +352,26 @@
       <span>© <span id="year"></span> Roniel</span>
       <span>Virtual Assistant · Data &amp; Operations · Technical Support</span>
     </footer>
+  </div>
+
+  <!-- Video Lightbox Modal -->
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="video-modal-backdrop" id="video-modal-backdrop"></div>
+    <div class="video-modal-panel">
+      <div class="video-modal-head">
+        <div class="video-modal-meta">
+          <span class="video-modal-num" id="modal-num">01</span>
+          <h3 class="video-modal-title" id="modal-title">Video Preview</h3>
+        </div>
+        <button type="button" class="ctrl-btn video-modal-close" id="video-modal-close">
+          CLOSE [ESC]
+        </button>
+      </div>
+      <div class="video-modal-stage">
+        <video id="modal-video" controls playsinline></video>
+      </div>
+      <p class="video-modal-detail" id="modal-detail"></p>
+    </div>
   </div>
 
   <script src="script.js"></script>
