@@ -247,17 +247,17 @@
   const REEL_SLIDES = [
     {
       num: "01",
-      title: "Short-Form Edit 01",
-      mode: "edit",
-      src: "",
-      detail: "Brief: Raw talking-head clip → Action: Tight jump cuts, kinetic captions & SFX → Result: Ready-to-post 45s Reel/Short.",
+      title: "Product Promo Ad",
+      mode: "bars",
+      src: "videos/promo-ad-1.mp4",
+      detail: "Brief: Product promotional ad → Action: Paced cuts, visual focus & social ad framing → Result: Ready-to-run promotional video.",
     },
     {
       num: "02",
-      title: "Product Promo Cut",
-      mode: "bars",
+      title: "Short-Form Edit",
+      mode: "edit",
       src: "",
-      detail: "Brief: Product photos & specs → Action: Paced promo edit with text callouts → Result: Consistent social ad asset.",
+      detail: "Brief: Raw talking-head clip → Action: Tight jump cuts, kinetic captions & SFX → Result: Ready-to-post 45s Reel/Short.",
     },
     {
       num: "03",
