@@ -42,7 +42,7 @@
   }
 
   const revealTargets = document.querySelectorAll(
-    ".section-header-row, .index-row, .showreel-bar, .showreel-frame, .faq-item, .contact-layout"
+    ".section-header-row, .about-editorial-grid, .social-showcase-band, .tools-badge-wrap, .index-row, .showreel-bar, .showreel-frame, .faq-item, .contact-layout"
   );
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
     revealTargets.forEach((el, idx) => {
