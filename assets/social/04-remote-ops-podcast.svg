@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <pattern id="dots4" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#F2EFE9" fill-opacity="0.08"/>
+    </pattern>
+    <linearGradient id="micBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E1F21"/>
+      <stop offset="78%" stop-color="#2E3033"/>
+      <stop offset="100%" stop-color="#D99A6C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="#111214"/>
+  <rect width="1080" height="1080" fill="url(#dots4)"/>
+  <!-- Left editorial typography -->
+  <text x="86" y="424" fill="#E63B2E" font-family="ui-monospace, monospace" font-size="78" font-weight="700" letter-spacing="6">EP. 24</text>
+  <line x1="86" y1="468" x2="544" y2="468" stroke="#F2EFE9" stroke-opacity="0.35" stroke-width="3"/>
+  <text x="86" y="564" fill="#F2EFE9" font-family="system-ui, -apple-system, sans-serif" font-size="80" font-weight="800" letter-spacing="-2">REMOTE OPS</text>
+  <text x="86" y="652" fill="#F2EFE9" font-family="system-ui, -apple-system, sans-serif" font-size="80" font-weight="800" letter-spacing="-2">PLAYBOOK</text>
+  <text x="86" y="724" fill="#9A9B96" font-family="ui-monospace, monospace" font-size="22" letter-spacing="3">ASYNC SYSTEMS · CLIENT SOPs</text>
+  <!-- Audio waveform bars -->
+  <g transform="translate(86, 780)" fill="#E63B2E">
+    <rect x="0" y="28" width="8" height="28" rx="4"/>
+    <rect x="20" y="14" width="8" height="56" rx="4"/>
+    <rect x="40" y="0" width="8" height="84" rx="4"/>
+    <rect x="60" y="18" width="8" height="48" rx="4"/>
+    <rect x="80" y="8" width="8" height="68" rx="4"/>
+    <rect x="100" y="24" width="8" height="36" rx="4"/>
+    <rect x="120" y="6" width="8" height="72" rx="4"/>
+    <rect x="140" y="20" width="8" height="44" rx="4"/>
+    <rect x="160" y="30" width="8" height="24" rx="4"/>
+    <rect x="180" y="12" width="8" height="60" rx="4"/>
+    <rect x="200" y="26" width="8" height="32" rx="4"/>
+  </g>
+  <!-- Condenser Microphone Vector Illustration (Right) -->
+  <g transform="translate(650, 210)">
+    <!-- Capsule head -->
+    <rect x="66" y="24" width="168" height="236" rx="54" fill="url(#micBody)" stroke="#F2EFE9" stroke-opacity="0.22" stroke-width="2"/>
+    <!-- Grille mesh lines -->
+    <g stroke="#0B0C0B" stroke-width="4" stroke-opacity="0.7">
+      <line x1="80" y1="68" x2="220" y2="68"/>
+      <line x1="74" y1="92" x2="226" y2="92"/>
+      <line x1="74" y1="116" x2="226" y2="116"/>
+      <line x1="74" y1="140" x2="226" y2="140"/>
+      <line x1="74" y1="164" x2="226" y2="164"/>
+      <line x1="74" y1="188" x2="226" y2="188"/>
+      <line x1="80" y1="212" x2="220" y2="212"/>
+    </g>
+    <!-- Lower cylinder -->
+    <rect x="74" y="256" width="152" height="286" rx="14" fill="url(#micBody)" stroke="#F2EFE9" stroke-opacity="0.2" stroke-width="2"/>
+    <!-- Shock mount rings -->
+    <rect x="34" y="328" width="232" height="24" rx="12" fill="none" stroke="#8C8D88" stroke-width="8"/>
+    <rect x="34" y="458" width="232" height="24" rx="12" fill="none" stroke="#8C8D88" stroke-width="8"/>
+    <line x1="46" y1="340" x2="86" y2="470" stroke="#D99A6C" stroke-width="4" stroke-opacity="0.7"/>
+    <line x1="254" y1="340" x2="214" y2="470" stroke="#D99A6C" stroke-width="4" stroke-opacity="0.7"/>
+    <!-- Stand stem -->
+    <rect x="132" y="542" width="36" height="328" fill="#1C1D1F" stroke="#F2EFE9" stroke-opacity="0.18" stroke-width="2"/>
+  </g>
+  <text x="86" y="990" fill="#9A9B96" font-family="ui-monospace, monospace" font-size="20" letter-spacing="3">NEW EPISODE · LISTEN ON SPOTIFY &amp; YOUTUBE</text>
+</svg>

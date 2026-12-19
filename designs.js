@@ -13,7 +13,7 @@
     if (modalNum) modalNum.textContent = card.dataset.num || "01";
     if (modalTitle) modalTitle.textContent = card.dataset.title || "Design Sample";
     if (modalDetail) modalDetail.textContent = card.dataset.detail || "";
-    modalImg.src = card.dataset.src || "";
+    modalImg.src = card.dataset.src || card.dataset.img || "";
     modalImg.alt = card.dataset.alt || card.dataset.title || "Design Sample";
     modal.hidden = false;
     document.body.style.overflow = "hidden";

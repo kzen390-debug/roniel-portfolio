@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <linearGradient id="matcha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B8C3E"/>
+      <stop offset="58%" stop-color="#76A350"/>
+      <stop offset="72%" stop-color="#ECE6D5"/>
+      <stop offset="100%" stop-color="#F6F2E7"/>
+    </linearGradient>
+    <linearGradient id="espresso" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B2C16"/>
+      <stop offset="45%" stop-color="#33160A"/>
+      <stop offset="100%" stop-color="#1B0B04"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DDD2BE"/>
+      <stop offset="100%" stop-color="#C4B59B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="#F4EFE6"/>
+  <!-- Top editorial typography -->
+  <text x="540" y="182" text-anchor="middle" fill="#231912" font-family="system-ui, -apple-system, sans-serif" font-size="94" font-weight="800" letter-spacing="4">WEEKEND POUR</text>
+  <line x1="180" y1="214" x2="900" y2="214" stroke="#B7A994" stroke-width="1.5"/>
+  <text x="540" y="258" text-anchor="middle" fill="#3C2D23" font-family="ui-monospace, monospace" font-size="28" letter-spacing="6">ICED MATCHA &amp; ESPRESSO</text>
+  <line x1="180" y1="282" x2="900" y2="282" stroke="#B7A994" stroke-width="1.5"/>
+  <!-- Inner framed gallery box -->
+  <rect x="108" y="334" width="864" height="596" fill="#EFE8DC" stroke="#BFB29D" stroke-width="2"/>
+  <!-- Travertine coaster -->
+  <polygon points="210,775 870,775 842,846 238,846" fill="url(#stone)"/>
+  <rect x="238" y="846" width="604" height="22" fill="#A99A80"/>
+  <!-- Left glass: Iced Matcha Latte -->
+  <g transform="translate(268, 444)">
+    <polygon points="10,20 230,20 206,336 34,336" fill="url(#matcha)" stroke="#3D342B" stroke-opacity="0.25" stroke-width="3"/>
+    <!-- Ribbed glass highlights -->
+    <g stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="4">
+      <line x1="48" y1="44" x2="60" y2="322"/>
+      <line x1="84" y1="44" x2="90" y2="322"/>
+      <line x1="120" y1="44" x2="120" y2="322"/>
+      <line x1="156" y1="44" x2="150" y2="322"/>
+      <line x1="192" y1="44" x2="180" y2="322"/>
+    </g>
+    <!-- Ice cubes -->
+    <rect x="52" y="42" width="46" height="40" rx="8" fill="#E8F5DC" fill-opacity="0.6" transform="rotate(-8 75 62)"/>
+    <rect x="114" y="36" width="52" height="44" rx="8" fill="#E8F5DC" fill-opacity="0.55" transform="rotate(10 140 58)"/>
+    <ellipse cx="120" cy="20" rx="110" ry="18" fill="#D9E7C7" fill-opacity="0.7" stroke="#231912" stroke-opacity="0.2" stroke-width="2"/>
+  </g>
+  <!-- Right glass: Iced Americano -->
+  <g transform="translate(572, 444)">
+    <polygon points="10,20 230,20 206,336 34,336" fill="url(#espresso)" stroke="#3D342B" stroke-opacity="0.3" stroke-width="3"/>
+    <g stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="4">
+      <line x1="48" y1="44" x2="60" y2="322"/>
+      <line x1="84" y1="44" x2="90" y2="322"/>
+      <line x1="120" y1="44" x2="120" y2="322"/>
+      <line x1="156" y1="44" x2="150" y2="322"/>
+      <line x1="192" y1="44" x2="180" y2="322"/>
+    </g>
+    <rect x="64" y="38" width="48" height="42" rx="8" fill="#C48F65" fill-opacity="0.45" transform="rotate(6 88 59)"/>
+    <rect x="122" y="46" width="44" height="38" rx="8" fill="#C48F65" fill-opacity="0.38" transform="rotate(-10 144 65)"/>
+    <ellipse cx="120" cy="20" rx="110" ry="18" fill="#7A4226" fill-opacity="0.85" stroke="#231912" stroke-opacity="0.25" stroke-width="2"/>
+  </g>
+  <!-- Footer -->
+  <text x="108" y="996" fill="#5C4D40" font-family="ui-monospace, monospace" font-size="22" letter-spacing="3">SAT – SUN · 08:00 TO 18:00</text>
+  <text x="972" y="996" text-anchor="end" fill="#231912" font-family="ui-monospace, monospace" font-size="22" font-weight="700" letter-spacing="3">COLD BAR SPECIAL</text>
+</svg>

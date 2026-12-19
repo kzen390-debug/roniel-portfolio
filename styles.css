@@ -1455,3 +1455,47 @@ button {
     padding: 1.35rem;
   }
 }
+
+/* Mobile Lightbox Header & Feed Grid Polish */
+.video-modal-panel {
+  max-width: calc(100vw - 1.5rem);
+  box-sizing: border-box;
+}
+
+.video-modal-head {
+  gap: 0.65rem;
+}
+
+.video-modal-num {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.video-modal-close {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .feed-mosaic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .video-modal {
+    padding: 0.75rem;
+  }
+
+  .video-modal-panel {
+    padding: 0.85rem;
+  }
+
+  .video-modal-title {
+    font-size: 0.92rem;
+  }
+
+  .video-modal-close {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.68rem;
+  }
+}
