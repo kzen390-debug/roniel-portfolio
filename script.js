@@ -307,6 +307,13 @@
       src: "videos/09_document_formatting.mp4",
       detail: "Brief: Plain unformatted draft → Action: Clean hierarchy, spacing & layout → Result: Client-ready report.",
     },
+    {
+      num: "10",
+      title: "History Time Illusion",
+      mode: "edit",
+      src: "videos/10_history_time_illusion.mp4",
+      detail: "Brief: Educational history short-form Reel → Action: Editorial color-flip motion design, keyed museum cutouts, voice-synced kinetic captions & custom score → Result: High-retention 23s vertical motion essay.",
+    },
   ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
