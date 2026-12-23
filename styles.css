@@ -1677,3 +1677,13 @@ button {
     display: none;
   }
 }
+
+
+/* 4-Row Staggered Marquee Rhythm */
+.design-marquee {
+  gap: 1.35rem;
+}
+.marquee-row[data-row="row-1"] .marquee-track { animation-duration: 44s; }
+.marquee-row[data-row="row-2"] .marquee-track { animation-duration: 50s; }
+.marquee-row[data-row="row-3"] .marquee-track { animation-duration: 40s; }
+.marquee-row[data-row="row-4"] .marquee-track { animation-duration: 46s; }
