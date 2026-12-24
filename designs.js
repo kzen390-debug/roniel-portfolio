@@ -1,4 +1,9 @@
 (() => {
+  // Keep aria-hidden marquee clones non-focusable for keyboard & WCAG compliance
+  document.querySelectorAll('.marquee-set[aria-hidden="true"] [tabindex="0"], article[aria-hidden="true"][tabindex="0"]').forEach((el) => {
+    el.setAttribute("tabindex", "-1");
+  });
+
   const designCards = document.querySelectorAll(".design-piece");
   const modal = document.getElementById("design-modal");
   const backdrop = document.getElementById("design-modal-backdrop");
