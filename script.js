@@ -328,6 +328,20 @@
     src: "videos/12_kohi_cold_brew.mp4",
     detail: "Brief: Luxury specialty beverage commercial spot → Action: Multiply-blended apothecary bottle branding, hollow outline Z-depth typography, 3D DoF roasted coffee bean parallax, cream parchment color-flip & voice-synced captions → Result: High-craft 24.8s vertical commercial Reel.",
   },
+    {
+    num: "13",
+    title: "HDMI Secret Keys Leaked",
+    mode: "pulse",
+    src: "videos/13_hdmi_secret_keys.mp4",
+    detail: "Brief: Investigative tech documentary intro → Action: Obsidian-and-copper 3D hardware staging, shallow-DoF document highlights, radial hex tunnel, 303-port matrix morph & voice-synced dark electronic score → Result: 63s widescreen 3D motion documentary.",
+  },
+  {
+    num: "14",
+    title: "78 Minutes: CrowdStrike Outage",
+    mode: "ops",
+    src: "videos/14_crowdstrike_78_minutes.mp4",
+    detail: "Brief: Tech-infrastructure mini-documentary pilot → Action: Arctic steel-blue blueprint diagrams, 21-vs-20 memory fault animation, Ring 0 kernel shockwave, global telemetry cascade & voice-synced clinical score → Result: 81s widescreen investigative documentary.",
+  },
   ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
