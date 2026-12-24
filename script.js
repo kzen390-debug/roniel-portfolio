@@ -314,6 +314,13 @@
       src: "videos/10_history_time_illusion.mp4",
       detail: "Brief: Educational history short-form Reel → Action: Editorial color-flip motion design, keyed museum cutouts, voice-synced kinetic captions & custom score → Result: High-retention 23s vertical motion essay.",
     },
+    {
+      num: "11",
+      title: "Quantum Touch Illusion",
+      mode: "pulse",
+      src: "videos/11_quantum_touch_illusion.mp4",
+      detail: "Brief: Science & physics short-form Reel → Action: Dark-mode 3D spatial glassmorphic telemetry cards, keyed macro cutouts, crimson repulsion shift & voice-synced captions → Result: High-retention 28.8s vertical motion spec.",
+    },
   ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
