@@ -443,6 +443,10 @@ button {
   display: flex;
   align-items: center;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+  cursor: grab;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
@@ -1687,3 +1691,85 @@ button {
 .marquee-row[data-row="row-2"] .marquee-track { animation-duration: 50s; }
 .marquee-row[data-row="row-3"] .marquee-track { animation-duration: 40s; }
 .marquee-row[data-row="row-4"] .marquee-track { animation-duration: 46s; }
+
+
+/* =========================================================
+   Mobile Showreel Touch & Responsive Polish + Render Perf
+   ========================================================= */
+.arc-carousel-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.arc-card.is-center-card {
+  border-color: rgba(242, 239, 233, 0.34);
+}
+
+.design-marquee,
+.faq-list {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+@media (max-width: 640px) {
+  .showreel-section {
+    padding-block: 3.25rem;
+  }
+
+  .showreel-bar {
+    margin-bottom: 1rem;
+  }
+
+  .showreel-caption {
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .arc-carousel-viewport {
+    height: clamp(310px, 82vw, 390px);
+    perspective: 920px;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4%,
+      #000 96%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4%,
+      #000 96%,
+      transparent 100%
+    );
+  }
+
+  .arc-card {
+    width: clamp(192px, 54vw, 236px);
+    border-radius: 14px;
+  }
+
+  .arc-card-meta {
+    padding: 1.75rem 0.75rem 0.65rem;
+  }
+
+  .arc-card-title {
+    font-size: 0.7rem;
+  }
+
+  .reel-detail-bar {
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.9rem;
+    padding-top: 0.85rem;
+  }
+
+  .reel-detail-text {
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .video-modal-stage,
+  .video-modal-stage video {
+    max-height: 68dvh;
+  }
+}

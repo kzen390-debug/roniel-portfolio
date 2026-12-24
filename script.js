@@ -389,6 +389,7 @@
   let dragVelocity = 0;
   let scrollOffset = 0;
   let lastTickMs = performance.now();
+  let lastCenterIdx = -1;
 
   if (arcTrack) {
     REEL_SLIDES.forEach((slide, idx) => {
@@ -421,12 +422,16 @@
       arcTrack.appendChild(card);
 
       card.addEventListener("mouseenter", () => {
+        isHoveringCard = true;
         if (reelDetailLabel) reelDetailLabel.textContent = `${slide.num} · ${slide.title.toUpperCase()}`;
         if (reelDetailText && slide.detail) reelDetailText.textContent = slide.detail;
       });
+      card.addEventListener("mouseleave", () => {
+        isHoveringCard = false;
+      });
 
       card.addEventListener("click", () => {
-        if (dragMoved) return;
+        if (dragMoved || performance.now() < suppressClickUntil) return;
         if (reelDetailLabel) {
           reelDetailLabel.textContent = `${slide.num} · ${slide.title.toUpperCase()}`;
         }
@@ -470,27 +475,129 @@
       reelVisibilityObserver.observe(arcViewport);
     }
 
-    // Smooth pointer drag & inertia + horizontal wheel scroll
+    // Smooth unified touch + mouse drag & time-normalized inertia
+    let activePointerId = null;
+    let dragLastMs = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchLastX = 0;
+    let touchLastMs = 0;
+    let touchAxis = null;
+    let suppressClickUntil = 0;
+    let isHoveringCard = false;
+
+    const recordVelocity = (dx, nowMs, prevMs) => {
+      const dtSec = Math.max(0.004, (nowMs - prevMs) * 0.001);
+      const instantVel = -dx / dtSec;
+      const clamped = Math.max(-2400, Math.min(2400, instantVel));
+      dragVelocity = dragVelocity * 0.45 + clamped * 0.55;
+    };
+
+    const endMouseDrag = () => {
+      if (!isDraggingArc) return;
+      isDraggingArc = false;
+      activePointerId = null;
+      arcViewport?.classList.remove("is-dragging");
+      if (dragMoved) suppressClickUntil = performance.now() + 180;
+    };
+
+    // Mouse / pen drag via Pointer Events (touch handled natively below for smooth iOS/Android swipe)
     arcViewport?.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" || e.button !== 0) return;
+      activePointerId = e.pointerId;
       isDraggingArc = true;
       dragMoved = false;
       dragStartX = e.clientX;
       dragLastX = e.clientX;
+      dragLastMs = performance.now();
       dragVelocity = 0;
+      arcViewport.classList.add("is-dragging");
+      try {
+        arcViewport.setPointerCapture(e.pointerId);
+      } catch (_) {}
     });
 
-    window.addEventListener("pointermove", (e) => {
-      if (!isDraggingArc) return;
+    arcViewport?.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" || !isDraggingArc || e.pointerId !== activePointerId) return;
+      const nowMs = performance.now();
       const dx = e.clientX - dragLastX;
-      if (Math.abs(e.clientX - dragStartX) > 6) dragMoved = true;
+      if (Math.abs(e.clientX - dragStartX) > 8) dragMoved = true;
       dragLastX = e.clientX;
       scrollOffset -= dx;
-      dragVelocity = -dx * 28;
+      recordVelocity(dx, nowMs, dragLastMs);
+      dragLastMs = nowMs;
     });
 
-    window.addEventListener("pointerup", () => {
-      isDraggingArc = false;
+    arcViewport?.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch" || e.pointerId !== activePointerId) return;
+      endMouseDrag();
     });
+    arcViewport?.addEventListener("pointercancel", endMouseDrag);
+    window.addEventListener("pointerup", endMouseDrag);
+
+    // Native Touch Events with horizontal/vertical axis lock so finger swipes glide smoothly
+    // while vertical page scrolling over the showreel still works naturally
+    arcViewport?.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        touchLastX = t.clientX;
+        touchLastMs = performance.now();
+        touchAxis = null;
+        dragMoved = false;
+        dragVelocity = 0;
+      },
+      { passive: true }
+    );
+
+    arcViewport?.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const totalDx = t.clientX - touchStartX;
+        const totalDy = t.clientY - touchStartY;
+
+        if (!touchAxis) {
+          if (Math.abs(totalDx) < 6 && Math.abs(totalDy) < 6) return;
+          if (Math.abs(totalDx) >= Math.abs(totalDy)) {
+            touchAxis = "x";
+            isDraggingArc = true;
+            dragMoved = true;
+            arcViewport.classList.add("is-dragging");
+          } else {
+            touchAxis = "y";
+            return;
+          }
+        }
+
+        if (touchAxis === "x") {
+          e.preventDefault();
+          const nowMs = performance.now();
+          const dx = t.clientX - touchLastX;
+          touchLastX = t.clientX;
+          scrollOffset -= dx * 1.08;
+          recordVelocity(dx * 1.08, nowMs, touchLastMs);
+          touchLastMs = nowMs;
+        }
+      },
+      { passive: false }
+    );
+
+    const endTouchDrag = () => {
+      if (touchAxis === "x") {
+        isDraggingArc = false;
+        arcViewport?.classList.remove("is-dragging");
+        suppressClickUntil = performance.now() + 220;
+      }
+      touchAxis = null;
+    };
+
+    arcViewport?.addEventListener("touchend", endTouchDrag, { passive: true });
+    arcViewport?.addEventListener("touchcancel", endTouchDrag, { passive: true });
 
     arcViewport?.addEventListener(
       "wheel",
@@ -576,17 +683,21 @@
     if (!isReelInView) return;
 
     const vw = arcViewport.clientWidth;
-    const cardW = arcCards[0].el.offsetWidth || 216;
-    const gap = 22;
+    const isMobile = vw < 640;
+    const cardW = arcCards[0].el.offsetWidth || (isMobile ? 210 : 216);
+    const gap = isMobile ? 16 : 22;
     const stride = cardW + gap;
     const totalW = stride * arcCards.length;
 
     if (!isDraggingArc) {
-      if (Math.abs(dragVelocity) > 0.5) {
+      if (Math.abs(dragVelocity) > 8) {
         scrollOffset += dragVelocity * dt;
-        dragVelocity *= Math.pow(0.08, dt);
-      } else if (!isPausedByClick) {
-        scrollOffset += dt * 44;
+        dragVelocity *= Math.pow(0.06, dt);
+      } else {
+        dragVelocity = 0;
+        if (!isPausedByClick) {
+          scrollOffset += dt * (isMobile ? 28 : 44);
+        }
       }
     }
     scrollOffset = ((scrollOffset % totalW) + totalW) % totalW;
@@ -595,38 +706,77 @@
     const shouldBlit = nowMs - lastVideoBlitMs >= 33;
     if (shouldBlit) lastVideoBlitMs = nowMs;
 
+    let closestCard = null;
+    let closestDist = Infinity;
+
     arcCards.forEach((item, i) => {
       let x = i * stride - scrollOffset;
       // Wrap seamlessly around the ribbon center
       while (x < -totalW * 0.5) x += totalW;
       while (x > totalW * 0.5) x -= totalW;
 
-      const u = Math.max(-1.25, Math.min(1.25, x / (vw * 0.48)));
-      const curvedX = x * (1 + Math.abs(u) * 0.025);
-      const screenX = vw * 0.5 + curvedX - cardW * 0.5;
+      const absX = Math.abs(x);
+      if (absX < closestDist) {
+        closestDist = absX;
+        closestCard = item;
+      }
 
-      // Concave cylindrical arc: recessed center, deeply angled & flared edges
-      const rotateY = -u * 38;
-      const curveSq = u * u;
-      const scale = 0.85 + curveSq * 0.24;
-      const translateZ = curveSq * 95;
+      if (isMobile) {
+        // Mobile hero-centered coverflow: crisp front center card, gently receding side previews
+        const u = Math.max(-1.6, Math.min(1.6, x / (vw * 0.56)));
+        const absU = Math.abs(u);
+        const screenX = vw * 0.5 + x - cardW * 0.5;
+        const rotateY = -u * 16;
+        const scale = Math.max(0.82, 1 - absU * 0.16);
+        const translateZ = -absU * 60;
+        const opacity = Math.max(0.45, 1 - absU * 0.42);
 
-      item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, -50%, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-      item.el.style.zIndex = String(Math.round(100 + curveSq * 30));
+        item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, -50%, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        item.el.style.zIndex = String(Math.round(200 - absU * 80));
+        item.el.style.opacity = opacity.toFixed(2);
+      } else {
+        const u = Math.max(-1.25, Math.min(1.25, x / (vw * 0.48)));
+        const curvedX = x * (1 + Math.abs(u) * 0.025);
+        const screenX = vw * 0.5 + curvedX - cardW * 0.5;
+
+        // Concave cylindrical arc: recessed center, deeply angled & flared edges
+        const rotateY = -u * 38;
+        const curveSq = u * u;
+        const scale = 0.85 + curveSq * 0.24;
+        const translateZ = curveSq * 95;
+
+        item.el.style.transform = `translate3d(${screenX.toFixed(1)}px, -50%, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        item.el.style.zIndex = String(Math.round(100 + curveSq * 30));
+        item.el.style.opacity = "1";
+      }
 
       // Only actively play the 2-3 center cards; outer cards keep their decoded poster frame
-      if (Math.abs(x) < vw * 0.68) {
-        const isCenterFocus = Math.abs(x) < stride * 1.15;
+      const visibleLimit = isMobile ? vw * 0.95 : vw * 0.68;
+      if (absX < visibleLimit) {
+        const isCenterFocus = absX < stride * (isMobile ? 0.7 : 1.15);
         drawCardLoop(item, shouldBlit, isCenterFocus);
       } else if (!item.video.paused) {
         item.video.pause();
       }
     });
+
+    if (closestCard && closestCard.idx !== lastCenterIdx) {
+      lastCenterIdx = closestCard.idx;
+      arcCards.forEach((c) => c.el.classList.toggle("is-center-card", c.idx === lastCenterIdx));
+      if (!isHoveringCard && !isPausedByClick) {
+        if (reelDetailLabel) {
+          reelDetailLabel.textContent = `${closestCard.slide.num} · ${closestCard.slide.title.toUpperCase()}`;
+        }
+        if (reelDetailText && closestCard.slide.detail) {
+          reelDetailText.textContent = closestCard.slide.detail;
+        }
+      }
+    }
   }
 
   // Main animation loop (pauses background rendering while video modal is open)
   function tick(nowMs) {
-    if (videoModal && !videoModal.hidden) {
+    if (document.hidden || (videoModal && !videoModal.hidden)) {
       lastTickMs = nowMs;
       requestAnimationFrame(tick);
       return;
