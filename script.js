@@ -321,6 +321,13 @@
       src: "videos/11_quantum_touch_illusion.mp4",
       detail: "Brief: Science & physics short-form Reel → Action: Dark-mode 3D spatial glassmorphic telemetry cards, keyed macro cutouts, crimson repulsion shift & voice-synced captions → Result: High-retention 28.8s vertical motion spec.",
     },
+  {
+    num: "12",
+    title: "Kohi No. 04 Cold Brew",
+    mode: "pulse",
+    src: "videos/12_kohi_cold_brew.mp4",
+    detail: "Brief: Luxury specialty beverage commercial spot → Action: Multiply-blended apothecary bottle branding, hollow outline Z-depth typography, 3D DoF roasted coffee bean parallax, cream parchment color-flip & voice-synced captions → Result: High-craft 24.8s vertical commercial Reel.",
+  },
   ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
