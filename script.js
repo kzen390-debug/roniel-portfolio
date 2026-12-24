@@ -125,7 +125,7 @@
   let bgWidth = 0;
   let bgHeight = 0;
   let bgDpr = 1;
-  let lastBgDrawMs = 0;
+  let lastBgDrawMs = -100;
 
   function resizeBg() {
     if (!bgCanvas) return;
@@ -390,6 +390,8 @@
   let scrollOffset = 0;
   let lastTickMs = performance.now();
   let lastCenterIdx = -1;
+  let isHoveringCard = false;
+  let suppressClickUntil = 0;
 
   if (arcTrack) {
     REEL_SLIDES.forEach((slide, idx) => {
@@ -397,26 +399,24 @@
       card.className = "arc-card";
       card.dataset.mode = slide.mode;
 
-      const c = document.createElement("canvas");
-      c.width = 220;
-      c.height = 275;
       const v = document.createElement("video");
       v.loop = true;
       v.muted = true;
       v.playsInline = true;
-      v.preload = "metadata";
+      v.autoplay = true;
+      v.preload = idx < 4 ? "auto" : "metadata";
       v.setAttribute("muted", "");
       v.setAttribute("playsinline", "");
+      v.setAttribute("webkit-playsinline", "");
       v.setAttribute("loop", "");
       if (slide.src) {
-        v.src = slide.src;
+        v.src = `${slide.src}#t=0.1`;
       }
 
       const meta = document.createElement("div");
       meta.className = "arc-card-meta";
       meta.innerHTML = `<span class="arc-card-num">${slide.num}</span><span class="arc-card-title">${slide.title}</span>`;
 
-      card.appendChild(c);
       card.appendChild(v);
       card.appendChild(meta);
       arcTrack.appendChild(card);
@@ -437,7 +437,7 @@
         }
         if (reelDetailText && slide.detail) reelDetailText.textContent = slide.detail;
 
-        const currentSrc = v.currentSrc || v.src || slide.src;
+        const currentSrc = slide.src || (v.currentSrc || v.src || "").split("#")[0];
         if (currentSrc) {
           openVideoModal(
             {
@@ -450,7 +450,7 @@
         }
       });
 
-      arcCards.push({ el: card, canvas: c, ctx: c.getContext("2d"), video: v, meta, slide, idx });
+      arcCards.push({ el: card, video: v, meta, slide, idx });
     });
 
     // Auto-resume carousel and mute audio when user scrolls away from Showreel
@@ -483,8 +483,6 @@
     let touchLastX = 0;
     let touchLastMs = 0;
     let touchAxis = null;
-    let suppressClickUntil = 0;
-    let isHoveringCard = false;
 
     const recordVelocity = (dx, nowMs, prevMs) => {
       const dtSec = Math.max(0.004, (nowMs - prevMs) * 0.001);
@@ -614,48 +612,16 @@
 
   let lastVideoBlitMs = 0;
 
-  function drawCardLoop(item, shouldBlit, shouldPlay) {
-    if (!item.ctx) return;
-    const c = item.canvas;
-    const ctx = item.ctx;
-    const w = 220;
-    const h = 275;
-    if (c.width !== w || c.height !== h) {
-      c.width = w;
-      c.height = h;
-    }
-
+  function drawCardLoop(item, _shouldBlit, shouldPlay) {
     const v = item.video;
-    if (v && v.src) {
-      if (shouldPlay && v.paused && (videoModal?.hidden ?? true)) {
-        v.play().catch(() => {});
-      } else if (!shouldPlay && !v.paused && item.hasDrawnFrame) {
-        v.pause();
-      }
-      if (v.readyState >= 2 && v.videoWidth > 0) {
-        if (!shouldBlit && item.hasDrawnFrame) return;
-        const vw = v.videoWidth;
-        const vh = v.videoHeight;
-        const targetRatio = w / h;
-        const srcRatio = vw / vh;
-        let sx = 0, sy = 0, sw = vw, sh = vh;
-        if (srcRatio > targetRatio) {
-          sw = vh * targetRatio;
-          sx = (vw - sw) * 0.5;
-        } else {
-          sh = vw / targetRatio;
-          sy = (vh - sh) * 0.5;
-        }
-        ctx.drawImage(v, sx, sy, sw, sh, 0, 0, w, h);
-        item.hasDrawnFrame = true;
-        return;
-      }
+    if (!v || !v.src) return;
+    if (v.preload !== "auto") {
+      v.preload = "auto";
     }
-
-    // Minimal dark frame while video buffers
-    if (!item.hasDrawnFrame) {
-      ctx.fillStyle = "#0B0C0B";
-      ctx.fillRect(0, 0, w, h);
+    if (shouldPlay && v.paused && (videoModal?.hidden ?? true)) {
+      v.play().catch(() => {});
+    } else if (!shouldPlay && !v.paused) {
+      v.pause();
     }
   }
 

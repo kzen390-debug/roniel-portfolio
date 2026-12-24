@@ -491,19 +491,13 @@ button {
   border-color: var(--accent);
 }
 
-.arc-card canvas {
+.arc-card video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.arc-card video {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  opacity: 0.001;
   pointer-events: none;
+  background: #0B0C0B;
 }
 
 .arc-card-meta {
