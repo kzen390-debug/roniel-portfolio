@@ -349,6 +349,13 @@
     src: "videos/15_pantheon_concrete_secret.mp4",
     detail: "Brief: Architecture & structural engineering short-form Reel → Action: Swiss blueprint & technical HUD motion, drafting-paper color-flip, museum dome & volcanic stone cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 27.6s vertical motion documentary.",
   },
+  {
+    num: "16",
+    title: "The Decoy Effect Trap",
+    mode: "pulse",
+    src: "videos/16_decoy_effect_trap.mp4",
+    detail: "Brief: Behavioral psychology & pricing design short-form Reel → Action: Clean white-space animated pricing-tier UI cards, obsidian dark-mode flips, studio popcorn & matte chess knight cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-retention 25.0s vertical explainer Reel.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
