@@ -342,7 +342,14 @@
     src: "videos/14_crowdstrike_78_minutes.mp4",
     detail: "Brief: Tech-infrastructure mini-documentary pilot → Action: Arctic steel-blue blueprint diagrams, 21-vs-20 memory fault animation, Ring 0 kernel shockwave, global telemetry cascade & voice-synced clinical score → Result: 81s widescreen investigative documentary.",
   },
-  ];
+    {
+    num: "15",
+    title: "Why the Pantheon Still Stands",
+    mode: "pulse",
+    src: "videos/15_pantheon_concrete_secret.mp4",
+    detail: "Brief: Architecture & structural engineering short-form Reel → Action: Swiss blueprint & technical HUD motion, drafting-paper color-flip, museum dome & volcanic stone cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 27.6s vertical motion documentary.",
+  },
+];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
   const reelDetailText = document.getElementById("reel-detail-text");
