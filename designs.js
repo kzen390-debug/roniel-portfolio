@@ -12,9 +12,11 @@
   const modalTitle = document.getElementById("design-modal-title");
   const modalImg = document.getElementById("design-modal-img");
   const modalDetail = document.getElementById("design-modal-detail");
+  let lastFocusedEl = null;
 
   function openDesignModal(card) {
     if (!modal || !modalImg) return;
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : card;
     if (modalNum) modalNum.textContent = card.dataset.num || "01";
     if (modalTitle) modalTitle.textContent = card.dataset.title || "Design Sample";
     if (modalDetail) modalDetail.textContent = card.dataset.detail || "";
@@ -22,6 +24,7 @@
     modalImg.alt = card.dataset.alt || card.dataset.title || "Design Sample";
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    closeBtn?.focus();
   }
 
   function closeDesignModal() {
@@ -32,6 +35,10 @@
       modalImg.alt = "";
     }
     document.body.style.overflow = "";
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   designCards.forEach((card) => {
