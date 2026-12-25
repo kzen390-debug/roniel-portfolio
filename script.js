@@ -370,6 +370,13 @@
     src: "videos/18_ten_ten_watch_rule.mp4",
     detail: "Brief: Visual design & horology craft breakdown Reel → Action: British racing green & alabaster ivory magazine color-flip, keyed luxury dress watch & rotating Swiss balance wheel cutouts, golden symmetry protractor overlay, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 29.0s vertical design essay.",
   },
+  {
+    num: "19",
+    title: "Why Plane Windows Are Round",
+    mode: "pulse",
+    src: "videos/19_round_airplane_windows.mp4",
+    detail: "Brief: Aerospace engineering forensics short-form Reel → Action: Stratosphere charcoal & cockpit paper color-flip, animated 90-degree corner fatigue stress simulation, keyed 1950s brushed-aluminum jet & riveted oval fuselage window cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 26.4s vertical engineering documentary.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
