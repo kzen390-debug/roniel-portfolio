@@ -363,6 +363,13 @@
     src: "videos/17_velox_spatial_ui.mp4",
     detail: "Brief: SaaS & fintech 3D spatial UI spec ad → Action: Dark-mode midnight carbon frosted glassmorphic cards, laser-etched titanium card & frosted wireframe globe cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 20.8s vertical product launch Reel.",
   },
+  {
+    num: "18",
+    title: "Why Watches Stop at 10:10",
+    mode: "edit",
+    src: "videos/18_ten_ten_watch_rule.mp4",
+    detail: "Brief: Visual design & horology craft breakdown Reel → Action: British racing green & alabaster ivory magazine color-flip, keyed luxury dress watch & rotating Swiss balance wheel cutouts, golden symmetry protractor overlay, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 29.0s vertical design essay.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
