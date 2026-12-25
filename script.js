@@ -356,6 +356,13 @@
     src: "videos/16_decoy_effect_trap.mp4",
     detail: "Brief: Behavioral psychology & pricing design short-form Reel → Action: Clean white-space animated pricing-tier UI cards, obsidian dark-mode flips, studio popcorn & matte chess knight cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-retention 25.0s vertical explainer Reel.",
   },
+  {
+    num: "17",
+    title: "Velox Pay — Spatial UI Spec Ad",
+    mode: "pulse",
+    src: "videos/17_velox_spatial_ui.mp4",
+    detail: "Brief: SaaS & fintech 3D spatial UI spec ad → Action: Dark-mode midnight carbon frosted glassmorphic cards, laser-etched titanium card & frosted wireframe globe cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 20.8s vertical product launch Reel.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
