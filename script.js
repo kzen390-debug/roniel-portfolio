@@ -377,6 +377,13 @@
     src: "videos/19_round_airplane_windows.mp4",
     detail: "Brief: Aerospace engineering forensics short-form Reel → Action: Stratosphere charcoal & cockpit paper color-flip, animated 90-degree corner fatigue stress simulation, keyed 1950s brushed-aluminum jet & riveted oval fuselage window cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 26.4s vertical engineering documentary.",
   },
+  {
+    num: "20",
+    title: "Why Concert Halls Sound Alive",
+    mode: "edit",
+    src: "videos/20_acoustic_hall_secret.mp4",
+    detail: "Architectural acoustics motion breakdown exploring why 1870 wooden concert halls outperform million-dollar speakers through carved-plaster diffusion and a golden 2.0-second RT60 decay profile."
+  }
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
