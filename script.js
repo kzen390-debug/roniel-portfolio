@@ -418,6 +418,12 @@
     mode: "edit",
     src: "videos/25_wilhelm_scream_secret.mp4",
     detail: "Cinema sound-archive documentary tracing how a 1.2-second 1951 studio tape sat in Warner Bros.' vault for 26 years before Star Wars sound designer Ben Burtt turned the Wilhelm Scream into Hollywood's favorite inside joke."
+  },
+  {
+    src: 'videos/26_solis_botanica_ad.mp4',
+    title: 'Solis Botanica — Golden Hour Serum',
+    tag: 'Commercial Ad',
+    desc: 'Luxury botanical skincare commercial combining 5-layer studio photo-manipulation, Z-depth hollow typography, and speech-synced motion.'
   }
 ];
 
