@@ -404,6 +404,13 @@
     mode: "edit",
     src: "videos/23_subway_map_illusion.mp4",
     detail: "Information design breakdown of Harry Beck's 1931 London Underground diagram, showing how replacing geographic reality with 45-degree and 90-degree circuit topology transformed modern transit wayfinding."
+  },
+  {
+    num: "24",
+    title: "Pulse OS — Spatial SaaS Launch",
+    mode: "edit",
+    src: "videos/24_pulse_saas_launch.mp4",
+    detail: "Clean white-space SaaS product launch spec ad with an Obsidian Night spatial UI flip, showcasing magnetic tab consolidation, live Kanban velocity, and a 42ms Command-K workflow engine."
   }
 ];
 
