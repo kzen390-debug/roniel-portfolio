@@ -411,6 +411,13 @@
     mode: "edit",
     src: "videos/24_pulse_saas_launch.mp4",
     detail: "Clean white-space SaaS product launch spec ad with an Obsidian Night spatial UI flip, showcasing magnetic tab consolidation, live Kanban velocity, and a 42ms Command-K workflow engine."
+  },
+  {
+    num: "25",
+    title: "The 1951 Scream Hidden In 400 Movies",
+    mode: "edit",
+    src: "videos/25_wilhelm_scream_secret.mp4",
+    detail: "Cinema sound-archive documentary tracing how a 1.2-second 1951 studio tape sat in Warner Bros.' vault for 26 years before Star Wars sound designer Ben Burtt turned the Wilhelm Scream into Hollywood's favorite inside joke."
   }
 ];
 
