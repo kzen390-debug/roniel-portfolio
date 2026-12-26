@@ -1711,3 +1711,46 @@ button {
     max-height: 68dvh;
   }
 }
+
+/* Mobile OOM / GPU Crash Prevention & Offscreen Pause */
+.design-marquee.is-offscreen .marquee-track {
+  animation-play-state: paused !important;
+  will-change: auto;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    background: rgba(10, 11, 10, 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .marquee-row {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .marquee-left .marquee-track,
+  .marquee-right .marquee-track,
+  .marquee-track {
+    animation: none !important;
+    will-change: auto !important;
+    transform: none !important;
+  }
+
+  .marquee-set[aria-hidden="true"] {
+    display: none !important;
+  }
+
+  .arc-carousel-viewport {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}

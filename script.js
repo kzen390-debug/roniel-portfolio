@@ -69,6 +69,9 @@
   // =========================================================
   const bgCanvas = document.getElementById("ascii-bg");
   const bgCtx = bgCanvas?.getContext("2d");
+  const isMobileViewport = () =>
+    window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+  let hasDrawnStaticBg = false;
 
   const CHARSETS = {
     classic: " .:-=+*#%@",
@@ -89,7 +92,7 @@
         .forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       activeMode = btn.dataset.mode;
-      if (prefersReducedMotion) drawAsciiFrame(0);
+      if (prefersReducedMotion || isMobileViewport()) { hasDrawnStaticBg = false; drawAsciiFrame(0); }
     });
   });
 
@@ -100,7 +103,7 @@
         .forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       activeCharset = btn.dataset.charset;
-      if (prefersReducedMotion) drawAsciiFrame(0);
+      if (prefersReducedMotion || isMobileViewport()) { hasDrawnStaticBg = false; drawAsciiFrame(0); }
     });
   });
 
@@ -129,11 +132,12 @@
 
   function resizeBg() {
     if (!bgCanvas) return;
-    bgDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    bgDpr = isMobileViewport() ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     bgWidth = window.innerWidth;
     bgHeight = window.innerHeight;
     bgCanvas.width = Math.floor(bgWidth * bgDpr);
     bgCanvas.height = Math.floor(bgHeight * bgDpr);
+    hasDrawnStaticBg = false;
   }
 
   window.addEventListener("resize", () => {
@@ -143,8 +147,14 @@
 
   function drawAsciiFrame(nowMs) {
     if (!bgCtx || !bgWidth || !bgHeight) return;
-    // Cap ASCII background to ~24fps to keep main thread fast
-    if (nowMs - lastBgDrawMs < 42) return;
+    // On mobile/touch devices, render a single crisp static frame to save GPU/battery
+    if (isMobileViewport()) {
+      if (hasDrawnStaticBg) return;
+      hasDrawnStaticBg = true;
+    } else if (nowMs - lastBgDrawMs < 42) {
+      // Cap desktop ASCII background to ~24fps to keep main thread fast
+      return;
+    }
     lastBgDrawMs = nowMs;
 
     const time = nowMs * 0.001;
@@ -508,14 +518,15 @@
       v.loop = true;
       v.muted = true;
       v.playsInline = true;
-      v.autoplay = true;
-      v.preload = idx < 4 ? "auto" : "metadata";
+      v.autoplay = false;
+      v.preload = "none";
       v.setAttribute("muted", "");
       v.setAttribute("playsinline", "");
       v.setAttribute("webkit-playsinline", "");
       v.setAttribute("loop", "");
       if (slide.src) {
-        v.src = `${slide.src}#t=0.1`;
+        const stem = slide.src.split("/").pop().replace(/\.[^.]+$/, "");
+        v.poster = `videos/posters/${stem}.webp`;
       }
 
       const meta = document.createElement("div");
@@ -555,7 +566,7 @@
         }
       });
 
-      arcCards.push({ el: card, video: v, meta, slide, idx });
+      arcCards.push({ el: card, video: v, meta, slide, idx, hasSrc: false, isHidden: false });
     });
 
     // Auto-resume carousel and mute audio when user scrolls away from Showreel
@@ -717,11 +728,29 @@
 
   let lastVideoBlitMs = 0;
 
+  function attachVideoSrc(item) {
+    const v = item.video;
+    if (!v || !item.slide?.src || item.hasSrc) return;
+    v.preload = "auto";
+    v.src = item.slide.src;
+    item.hasSrc = true;
+  }
+
+  function detachVideoSrc(item) {
+    const v = item.video;
+    if (!v || !item.hasSrc) return;
+    if (!v.paused) v.pause();
+    v.removeAttribute("src");
+    v.preload = "none";
+    v.load();
+    item.hasSrc = false;
+  }
+
   function drawCardLoop(item, _shouldBlit, shouldPlay) {
     const v = item.video;
-    if (!v || !v.src) return;
-    if (v.preload !== "auto") {
-      v.preload = "auto";
+    if (!v || !item.slide?.src) return;
+    if (!item.hasSrc) {
+      attachVideoSrc(item);
     }
     if (shouldPlay && v.paused && (videoModal?.hidden ?? true)) {
       v.play().catch(() => {});
@@ -737,13 +766,26 @@
         isReelInView = entries[0]?.isIntersecting ?? true;
         if (!isReelInView) {
           arcCards.forEach((item) => {
-            if (!item.video.paused) item.video.pause();
+            detachVideoSrc(item);
           });
         }
       },
       { threshold: 0.05 }
     );
     perfObserver.observe(arcViewport);
+  }
+
+  // Pause desktop 4-row design marquee animations when scrolled offscreen
+  const designMarquee = document.querySelector(".design-marquee");
+  if ("IntersectionObserver" in window && designMarquee) {
+    const marqueeObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        designMarquee.classList.toggle("is-offscreen", !visible);
+      },
+      { threshold: 0.01, rootMargin: "120px 0px" }
+    );
+    marqueeObserver.observe(designMarquee);
   }
 
   function updateArcCarousel(nowMs) {
@@ -792,6 +834,21 @@
         closestCard = item;
       }
 
+      // Cull far-offscreen cards to avoid wasted per-frame transform updates & GPU layers
+      const renderLimit = (isMobile ? vw * 1.15 : vw * 0.85) + cardW;
+      if (absX > renderLimit) {
+        if (!item.isHidden) {
+          item.el.style.visibility = "hidden";
+          item.isHidden = true;
+        }
+        detachVideoSrc(item);
+        return;
+      }
+      if (item.isHidden) {
+        item.el.style.visibility = "visible";
+        item.isHidden = false;
+      }
+
       if (isMobile) {
         // Mobile hero-centered coverflow: crisp front center card, gently receding side previews
         const u = Math.max(-1.6, Math.min(1.6, x / (vw * 0.56)));
@@ -821,12 +878,16 @@
         item.el.style.opacity = "1";
       }
 
-      // Only actively play the 2-3 center cards; outer cards keep their decoded poster frame
-      const visibleLimit = isMobile ? vw * 0.95 : vw * 0.68;
-      if (absX < visibleLimit) {
-        const isCenterFocus = absX < stride * (isMobile ? 0.7 : 1.15);
+      // Virtualized video decoders: max 1 active video on mobile (center only), max 3 on desktop;
+      // outer cards display their lightweight WebP poster and release hardware decoders immediately.
+      const attachLimit = stride * (isMobile ? 0.65 : 1.35);
+      const detachLimit = stride * (isMobile ? 0.95 : 1.65);
+      if (absX < attachLimit) {
+        const isCenterFocus = absX < stride * (isMobile ? 0.55 : 1.15);
         drawCardLoop(item, shouldBlit, isCenterFocus);
-      } else if (!item.video.paused) {
+      } else if (absX >= detachLimit) {
+        detachVideoSrc(item);
+      } else if (item.hasSrc && !item.video.paused) {
         item.video.pause();
       }
     });
