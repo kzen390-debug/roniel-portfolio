@@ -397,6 +397,13 @@
     mode: "edit",
     src: "videos/22_honeycomb_math_secret.mp4",
     detail: "Botanical geometry motion breakdown proving why honeybee hexagonal cells pack maximum area with 18% less wax than squares, fifty million years before Thomas Hales' 1999 proof."
+  },
+  {
+    num: "23",
+    title: "Why Subway Maps Lie To You",
+    mode: "edit",
+    src: "videos/23_subway_map_illusion.mp4",
+    detail: "Information design breakdown of Harry Beck's 1931 London Underground diagram, showing how replacing geographic reality with 45-degree and 90-degree circuit topology transformed modern transit wayfinding."
   }
 ];
 
