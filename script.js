@@ -390,6 +390,13 @@
     mode: "edit",
     src: "videos/21_three_millisecond_tunnel.mp4",
     detail: "Financial infrastructure motion breakdown detailing the 827-mile laser-straight fiber-optic tunnel blasted through the Allegheny Mountains to shave 3 milliseconds off Chicago-to-New-Jersey market execution."
+  },
+  {
+    num: "22",
+    title: "Why Bees Build Hexagons",
+    mode: "edit",
+    src: "videos/22_honeycomb_math_secret.mp4",
+    detail: "Botanical geometry motion breakdown proving why honeybee hexagonal cells pack maximum area with 18% less wax than squares, fifty million years before Thomas Hales' 1999 proof."
   }
 ];
 
