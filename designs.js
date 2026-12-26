@@ -14,13 +14,22 @@
   const modalDetail = document.getElementById("design-modal-detail");
   let lastFocusedEl = null;
 
+  if (modalImg && modalImg.getAttribute("src") === "") {
+    modalImg.removeAttribute("src");
+  }
+
   function openDesignModal(card) {
     if (!modal || !modalImg) return;
     lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : card;
     if (modalNum) modalNum.textContent = card.dataset.num || "01";
     if (modalTitle) modalTitle.textContent = card.dataset.title || "Design Sample";
     if (modalDetail) modalDetail.textContent = card.dataset.detail || "";
-    modalImg.src = card.dataset.src || card.dataset.img || "";
+    const src = card.dataset.src || card.dataset.img || "";
+    if (src) {
+      modalImg.src = src;
+    } else {
+      modalImg.removeAttribute("src");
+    }
     modalImg.alt = card.dataset.alt || card.dataset.title || "Design Sample";
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -31,7 +40,7 @@
     if (!modal) return;
     modal.hidden = true;
     if (modalImg) {
-      modalImg.src = "";
+      modalImg.removeAttribute("src");
       modalImg.alt = "";
     }
     document.body.style.overflow = "";
