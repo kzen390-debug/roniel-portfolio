@@ -425,6 +425,13 @@
     mode: "edit",
     src: "videos/26_solis_botanica_ad.mp4",
     detail: "Luxury botanical skincare commercial combining 5-layer studio photo-manipulation, Multiply-blended packaging, Z-depth hollow display typography, split-screen clinical specs, and speech-synced motion."
+  },
+  {
+    num: "27",
+    title: "The 3-Layer Depth Trick",
+    mode: "edit",
+    src: "videos/27_three_layer_depth_tutorial.mp4",
+    detail: "Graphic design tutorial Reel demonstrating 3-layer Z-depth poster compositing with Swiss blueprint grids, hollow and solid display typography, studio sneaker cutouts, foreground accents, and a live before-and-after split wipe."
   }
 ];
 
