@@ -464,6 +464,13 @@
     src: "videos/30_pulse_pay_app_launch.mp4",
     detail: "Mobile fintech app launch & dark-mode 3D spatial UI showcase — brushed titanium metal card cutout, live 4-way bill-split settlement UI, smart vaults dashboard, and real-time spend sparkline.",
   },
+  {
+    num: "31",
+    title: "AeroStride V4 — Signal Carbon Pack",
+    mode: "edit",
+    src: "videos/31_aerostride_sneaker_drop.mp4",
+    detail: "Athletic footwear & limited sneaker drop hype commercial — raw concrete lookbook opening, signal-orange color-flip, floating carbon-plate runner cutout, engineering telemetry cards, and tactile shoebox release label.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
