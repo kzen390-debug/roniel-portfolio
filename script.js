@@ -450,6 +450,13 @@
     src: "videos/28_solaris_fest_teaser.mp4",
     detail: "Live music festival teaser & lineup motion poster — 5-strip neon colorblock DJ ticker, holographic turntable cutout, 128 BPM reactive EQ bars, and early-bird pass drop.",
   },
+  {
+    num: "29",
+    title: "Kuro Matcha Bar — First Harvest",
+    mode: "edit",
+    src: "videos/29_kuro_matcha_promo.mp4",
+    detail: "Food & beverage commercial motion ad — Kyoto washi-cream to forest-jade color-flip, Z-depth iced ceremonial matcha hero, ceramic chawan & bamboo whisk cutout, animated tasting meters, and seasonal drop card.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
