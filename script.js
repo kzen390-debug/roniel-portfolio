@@ -442,7 +442,14 @@
     mode: "edit",
     src: "videos/27_three_layer_depth_tutorial.mp4",
     detail: "Graphic design tutorial Reel demonstrating 3-layer Z-depth poster compositing with Swiss blueprint grids, hollow and solid display typography, studio sneaker cutouts, foreground accents, and a live before-and-after split wipe."
-  }
+  },
+  {
+    num: "28",
+    title: "Solaris Sound Fest 2027",
+    mode: "edit",
+    src: "videos/28_solaris_fest_teaser.mp4",
+    detail: "Live music festival teaser & lineup motion poster — 5-strip neon colorblock DJ ticker, holographic turntable cutout, 128 BPM reactive EQ bars, and early-bird pass drop.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
