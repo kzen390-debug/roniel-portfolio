@@ -457,6 +457,13 @@
     src: "videos/29_kuro_matcha_promo.mp4",
     detail: "Food & beverage commercial motion ad — Kyoto washi-cream to forest-jade color-flip, Z-depth iced ceremonial matcha hero, ceramic chawan & bamboo whisk cutout, animated tasting meters, and seasonal drop card.",
   },
+  {
+    num: "30",
+    title: "Pulse Pay 2.0 — App Launch",
+    mode: "edit",
+    src: "videos/30_pulse_pay_app_launch.mp4",
+    detail: "Mobile fintech app launch & dark-mode 3D spatial UI showcase — brushed titanium metal card cutout, live 4-way bill-split settlement UI, smart vaults dashboard, and real-time spend sparkline.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
