@@ -471,6 +471,13 @@
     src: "videos/31_aerostride_sneaker_drop.mp4",
     detail: "Athletic footwear & limited sneaker drop hype commercial — raw concrete lookbook opening, signal-orange color-flip, floating carbon-plate runner cutout, engineering telemetry cards, and tactile shoebox release label.",
   },
+  {
+    num: "32",
+    title: "The Floating Dome — Florence 1420",
+    mode: "edit",
+    src: "videos/32_florence_dome_story.mp4",
+    detail: "Architectural history mini-documentary — archival vellum exhibition opening, full-bleed Tuscan terracotta 45.5m span ruler, espresso engineering breakdown of Brunelleschi's double-shell herringbone dome, and museum exhibition placard.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
