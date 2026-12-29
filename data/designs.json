@@ -1,8 +1,24 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29",
-  "total": 84,
+  "updatedAt": "2026-12-30",
+  "total": 85,
   "items": [
+    {
+      "id": 85,
+      "num": "85",
+      "title": "RESONANZ '26 — Berlin Electronic & Modular Sound Festival Poster",
+      "shortTitle": "RESONANZ '26",
+      "category": "FESTIVAL POSTER",
+      "group": "Posters & Campaigns",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/85-festival-poster-resonanz-berlin.webp",
+      "src": "assets/designs/85-festival-poster-resonanz-berlin.jpg",
+      "alt": "RESONANZ 26 Berlin electronic and modular sound festival poster at Kraftwerk Berlin featuring electric cobalt and carbon split layout, hollow-outline echo display typography, acid-volt 26 registration tag, 35mm modular synthesizer patch-bay photography, FM waveform graphic, and three-column lineup grid",
+      "desc": "Two-ink cobalt and acid-volt Berlin electronic festival poster combining hollow-outline resonance typography, 35mm modular synthesizer photography, algorithmic FM waveform, and Swiss three-day lineup grid.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 84,
       "num": "84",
