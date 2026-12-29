@@ -11,8 +11,8 @@
     reels: [],
     async load() {
       const [dRes, rRes] = await Promise.all([
-        fetch('data/designs.json', { cache: 'default' }),
-        fetch('data/reels.json', { cache: 'default' }),
+        fetch('data/designs.json?v=20261229c', { cache: 'no-cache' }),
+        fetch('data/reels.json?v=20261229c', { cache: 'no-cache' }),
       ]);
       if (!dRes.ok || !rRes.ok) throw new Error('Failed to load portfolio catalog');
       const [dJson, rJson] = await Promise.all([dRes.json(), rRes.json()]);
@@ -398,6 +398,7 @@
     const state = { group: 'All', search: '', limit: PAGE_SIZE };
 
     if (countEl) countEl.textContent = `01 — ${PortfolioDB.designs.length}`;
+    if (searchEl) searchEl.placeholder = `Search ${PortfolioDB.designs.length} designs (e.g. camera, apparel, editorial)…`;
 
     // Render category filter pills
     const categories = PortfolioDB.getCategories();
