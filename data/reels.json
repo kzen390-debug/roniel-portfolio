@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29T17:09:34Z",
-  "total": 37,
+  "updatedAt": "2026-12-29T20:38:00Z",
+  "total": 38,
   "items": [
     {
       "id": 1,
@@ -335,6 +335,15 @@
       "src": "videos/37_solis_serum_ad.mp4",
       "poster": "videos/posters/37_solis_serum_ad.webp",
       "detail": "Luxury botanical skincare commercial — sunlit alabaster opening with frosted amber-gold dropper bottle, golden citrus-apricot dew-ripple color-flip, espresso botanical actives breakdown, and apothecary formula card."
+    },
+    {
+      "id": 38,
+      "num": "38",
+      "title": "AURA-01 — Machined Titanium Controller",
+      "mode": "Sculta 3D × Three.js WebGL PBR",
+      "src": "videos/38_aura01_sculta_threejs.mp4",
+      "poster": "videos/posters/38_aura01_sculta_threejs.webp",
+      "detail": "Real-time 3D industrial hardware showcase modeled in Sculta B-rep CAD and rendered in Three.js WebGL PBR with exploded rotary encoder assembly, studio metallic reflections, Z-depth typography, and synced voiceover."
     }
   ]
 }
