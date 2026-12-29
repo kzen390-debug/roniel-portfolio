@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-29",
-  "total": 81,
+  "total": 82,
   "items": [
+    {
+      "id": 82,
+      "num": "82",
+      "title": "VELOUR CACAO — 74% Oaxaca Single-Origin Packaging Suite",
+      "shortTitle": "VELOUR CACAO",
+      "category": "PACKAGING DESIGN",
+      "group": "Product & Brand",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/82-packaging-velour-cacao-oaxaca.webp",
+      "src": "assets/designs/82-packaging-velour-cacao-oaxaca.jpg",
+      "alt": "VELOUR CACAO 74 percent Oaxaca single-origin dark chocolate luxury packaging flat-lay featuring a 350gsm dyed oxblood cotton paper sleeve stamped with brushed copper hot-foil serif typography and geometric cacao-pod crest, inner copper foil wrapper, and broken dark chocolate squares on dark espresso stone",
+      "desc": "Luxury single-origin chocolate packaging on 350gsm dyed oxblood cotton stock with brushed copper hot-foil typography, geometric cacao-pod crest, and debossed print finish.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 81,
       "num": "81",
