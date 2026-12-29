@@ -485,6 +485,13 @@
     src: "videos/33_sonic09_synth_visualizer.mp4",
     detail: "Industrial audio hardware product launch & reactive visualizer — anodized silver-chalk dot-matrix opening with oscilloscope waveform, electric cobalt 24-band spectrum analyzer, live chasing 16-step LED sequencer deck, and pre-order spec card.",
   },
+  {
+    num: "34",
+    title: "Valkyrie FC — 2027 Midnight Gold Kit",
+    mode: "edit",
+    src: "videos/34_valkyrie_jersey_drop.mp4",
+    detail: "Sports apparel & sublimation jersey drop hype reel — obsidian stadium floodlight reveal, metallic championship-gold color-flip, royal-emerald kit tech breakdown, and woven collector hang-tag drop card.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
