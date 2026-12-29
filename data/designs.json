@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-29",
-  "total": 82,
+  "total": 83,
   "items": [
+    {
+      "id": 83,
+      "num": "83",
+      "title": "SUBZERO — 78°N Svalbard Documentary Opening Title",
+      "shortTitle": "SUBZERO",
+      "category": "MOTION STYLEFRAME",
+      "group": "Infographics & Motion",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/83-motion-title-subzero-svalbard.webp",
+      "src": "assets/designs/83-motion-title-subzero-svalbard.jpg",
+      "alt": "SUBZERO Arctic acoustic documentary opening title styleframe featuring monumental ice-white condensed typography layered behind a snow-covered Svalbard glacier ridge, brutalist polar research station with a warm amber window, and broadcast timecode telemetry on 35mm film grain",
+      "desc": "35mm documentary opening title styleframe with Z-depth mountain-masked condensed typography, brutalist Svalbard polar station cinematography, and broadcast viewfinder telemetry.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 82,
       "num": "82",
