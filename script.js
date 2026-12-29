@@ -478,6 +478,13 @@
     src: "videos/32_florence_dome_story.mp4",
     detail: "Architectural history mini-documentary — archival vellum exhibition opening, full-bleed Tuscan terracotta 45.5m span ruler, espresso engineering breakdown of Brunelleschi's double-shell herringbone dome, and museum exhibition placard.",
   },
+  {
+    num: "33",
+    title: "SONIC-09 — Pocket Synthesizer",
+    mode: "edit",
+    src: "videos/33_sonic09_synth_visualizer.mp4",
+    detail: "Industrial audio hardware product launch & reactive visualizer — anodized silver-chalk dot-matrix opening with oscilloscope waveform, electric cobalt 24-band spectrum analyzer, live chasing 16-step LED sequencer deck, and pre-order spec card.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
