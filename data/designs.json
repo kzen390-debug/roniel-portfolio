@@ -7,12 +7,16 @@
       "id": 87,
       "num": "87",
       "title": "NAOSHIMA PAVILION — Contemporary Art & Concrete Island Guide",
+      "shortTitle": "NAOSHIMA PAVILION",
       "category": "PRINT BROCHURE",
       "group": "Editorial & Print",
+      "aspect": "4:5",
       "thumb": "assets/designs/thumbs/87-print-brochure-naoshima-pavilion.webp",
       "src": "assets/designs/87-print-brochure-naoshima-pavilion.jpg",
       "alt": "NAOSHIMA PAVILION 3-panel Z-fold architectural museum print brochure spread resting on honed charcoal basalt with concrete corridor photography, 1:400 floorplan, and visitor timetable",
       "desc": "Three-panel Z-fold architectural museum brochure on 170gsm uncoated Takeo paper featuring raw concrete gallery photography, a 1:400 spatial floorplan diagram, and a Swiss visitor timetable.",
+      "width": 1080,
+      "height": 1350,
       "featured": true
     },
     {
