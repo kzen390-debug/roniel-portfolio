@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29",
-  "total": 35,
+  "updatedAt": "2026-12-29T14:53:14Z",
+  "total": 36,
   "items": [
     {
       "id": 1,
@@ -317,6 +317,15 @@
       "src": "videos/35_kyoto_paper_diorama.mp4",
       "poster": "videos/posters/35_kyoto_paper_diorama.webp",
       "detail": "3D paper-cutout shadowbox diorama & travel mini-reel — cotton-paper frame with handcrafted five-story pagoda sculpture, vermilion concentric paper-ring color-flip, cedar-indigo night-lantern itinerary, and stamped travel postcard."
+    },
+    {
+      "id": 36,
+      "num": "36",
+      "title": "Monza GT — 9,000 RPM Spec Commercial",
+      "mode": "edit",
+      "src": "videos/36_monza_gt_spec_ad.mp4",
+      "poster": "videos/posters/36_monza_gt_spec_ad.webp",
+      "detail": "Automotive editorial poster-to-motion spec ad — pit-lane chalk opening with British Racing Green GT coupe cutout, live revving acid-lime 9,000 RPM tachometer arc, carbon-asphalt telemetry deck, and homologation spec plaque."
     }
   ]
 }
