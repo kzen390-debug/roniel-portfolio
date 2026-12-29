@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-29",
-  "total": 83,
+  "total": 84,
   "items": [
+    {
+      "id": 84,
+      "num": "84",
+      "title": "MAREN ATELIER — Copenhagen Sculptural Furniture E-Commerce UI",
+      "shortTitle": "MAREN ATELIER",
+      "category": "WEB & UI/UX DESIGN",
+      "group": "UI & Web",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/84-web-ui-maren-atelier-copenhagen.webp",
+      "src": "assets/designs/84-web-ui-maren-atelier-copenhagen.jpg",
+      "alt": "MAREN ATELIER Copenhagen responsive desktop and mobile e-commerce website UI showcase featuring sunlit Scandinavian smoked-oak lounge chair and travertine plinth hero photography, editorial serif typography, overlapping titanium smartphone product sheet, and four-swatch plaster and terracotta color system",
+      "desc": "Responsive desktop and mobile e-commerce flagship showcase for Copenhagen furniture studio Maren Atelier with editorial serif hierarchy, sunlit gallery photography, and tactile color-and-type system.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 83,
       "num": "83",
