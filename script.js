@@ -492,6 +492,13 @@
     src: "videos/34_valkyrie_jersey_drop.mp4",
     detail: "Sports apparel & sublimation jersey drop hype reel — obsidian stadium floodlight reveal, metallic championship-gold color-flip, royal-emerald kit tech breakdown, and woven collector hang-tag drop card.",
   },
+  {
+    num: "35",
+    title: "Kyoto in Four Layers — Paper Diorama",
+    mode: "edit",
+    src: "videos/35_kyoto_paper_diorama.mp4",
+    detail: "3D paper-cutout shadowbox diorama & travel mini-reel — cotton-paper frame with handcrafted five-story pagoda sculpture, vermilion concentric paper-ring color-flip, cedar-indigo night-lantern itinerary, and stamped travel postcard.",
+  },
 ];
 
   const reelDetailLabel = document.querySelector(".reel-detail-label");
