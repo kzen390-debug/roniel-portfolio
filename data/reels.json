@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29T14:53:14Z",
-  "total": 36,
+  "updatedAt": "2026-12-29T17:09:34Z",
+  "total": 37,
   "items": [
     {
       "id": 1,
@@ -326,6 +326,15 @@
       "src": "videos/36_monza_gt_spec_ad.mp4",
       "poster": "videos/posters/36_monza_gt_spec_ad.webp",
       "detail": "Automotive editorial poster-to-motion spec ad — pit-lane chalk opening with British Racing Green GT coupe cutout, live revving acid-lime 9,000 RPM tachometer arc, carbon-asphalt telemetry deck, and homologation spec plaque."
+    },
+    {
+      "id": 37,
+      "num": "37",
+      "title": "Solis Botanica — Golden Dew Serum",
+      "mode": "edit",
+      "src": "videos/37_solis_serum_ad.mp4",
+      "poster": "videos/posters/37_solis_serum_ad.webp",
+      "detail": "Luxury botanical skincare commercial — sunlit alabaster opening with frosted amber-gold dropper bottle, golden citrus-apricot dew-ripple color-flip, espresso botanical actives breakdown, and apothecary formula card."
     }
   ]
 }
