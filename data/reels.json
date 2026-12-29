@@ -1,0 +1,322 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-29",
+  "total": 35,
+  "items": [
+    {
+      "id": 1,
+      "num": "01",
+      "title": "Product Promo Ad",
+      "mode": "bars",
+      "src": "videos/promo-ad-1.mp4",
+      "poster": "videos/posters/promo-ad-1.webp",
+      "detail": "Brief: Product promotional ad → Action: Paced cuts, visual focus & social ad framing → Result: Ready-to-run promotional video."
+    },
+    {
+      "id": 2,
+      "num": "02",
+      "title": "Talking-Head Podcast",
+      "mode": "edit",
+      "src": "videos/talking-head-podcast.mp4",
+      "poster": "videos/posters/talking-head-podcast.webp",
+      "detail": "Brief: Long podcast interview → Action: Multi-cam cuts, 01–04 topic cards & word-by-word captions → Result: High-retention 23s vertical clip."
+    },
+    {
+      "id": 3,
+      "num": "03",
+      "title": "Operations Flow",
+      "mode": "ops",
+      "src": "videos/03_operations_flow.mp4",
+      "poster": "videos/posters/03_operations_flow.webp",
+      "detail": "Brief: Unorganized records & files → Action: Structured folders & daily tracker → Result: Fast lookup & zero missed tasks."
+    },
+    {
+      "id": 4,
+      "num": "04",
+      "title": "Reels / TikTok Hook",
+      "mode": "edit",
+      "src": "videos/04_reels_tiktok_hook.mp4",
+      "poster": "videos/posters/04_reels_tiktok_hook.webp",
+      "detail": "Brief: Long recording → Action: 3-second visual hook + clean pacing → Result: Higher early-second retention."
+    },
+    {
+      "id": 5,
+      "num": "05",
+      "title": "Excel & Data Audit",
+      "mode": "grid",
+      "src": "videos/05_excel_data_audit.mp4",
+      "poster": "videos/posters/05_excel_data_audit.webp",
+      "detail": "Brief: Raw CSV/sheet data → Action: Formatting, formulas & error checks → Result: Clean, accurate report."
+    },
+    {
+      "id": 6,
+      "num": "06",
+      "title": "Web QA & Bug Check",
+      "mode": "pulse",
+      "src": "videos/06_web_qa_bug_check.mp4",
+      "poster": "videos/posters/06_web_qa_bug_check.webp",
+      "detail": "Brief: Staging webpage → Action: Cross-viewport testing & bug log → Result: Clear reproduction steps for devs."
+    },
+    {
+      "id": 7,
+      "num": "07",
+      "title": "CAD & Kinetic Study",
+      "mode": "ascii",
+      "src": "videos/07_ascii_cad_study.mp4",
+      "poster": "videos/posters/07_ascii_cad_study.webp",
+      "detail": "Brief: Technical coursework & visual study → Action: 3D CAD / motion showcase → Result: Technical precision."
+    },
+    {
+      "id": 8,
+      "num": "08",
+      "title": "Timeline Pacing",
+      "mode": "edit",
+      "src": "videos/08_timeline_pacing.mp4",
+      "poster": "videos/posters/08_timeline_pacing.webp",
+      "detail": "Brief: Multi-clip footage → Action: Audio cleanup & beat-matched cuts → Result: Smooth viewer flow."
+    },
+    {
+      "id": 9,
+      "num": "09",
+      "title": "Document Formatting",
+      "mode": "ops",
+      "src": "videos/09_document_formatting.mp4",
+      "poster": "videos/posters/09_document_formatting.webp",
+      "detail": "Brief: Plain unformatted draft → Action: Clean hierarchy, spacing & layout → Result: Client-ready report."
+    },
+    {
+      "id": 10,
+      "num": "10",
+      "title": "History Time Illusion",
+      "mode": "edit",
+      "src": "videos/10_history_time_illusion.mp4",
+      "poster": "videos/posters/10_history_time_illusion.webp",
+      "detail": "Brief: Educational history short-form Reel → Action: Editorial color-flip motion design, keyed museum cutouts, voice-synced kinetic captions & custom score → Result: High-retention 23s vertical motion essay."
+    },
+    {
+      "id": 11,
+      "num": "11",
+      "title": "Quantum Touch Illusion",
+      "mode": "pulse",
+      "src": "videos/11_quantum_touch_illusion.mp4",
+      "poster": "videos/posters/11_quantum_touch_illusion.webp",
+      "detail": "Brief: Science & physics short-form Reel → Action: Dark-mode 3D spatial glassmorphic telemetry cards, keyed macro cutouts, crimson repulsion shift & voice-synced captions → Result: High-retention 28.8s vertical motion spec."
+    },
+    {
+      "id": 12,
+      "num": "12",
+      "title": "Kohi No. 04 Cold Brew",
+      "mode": "pulse",
+      "src": "videos/12_kohi_cold_brew.mp4",
+      "poster": "videos/posters/12_kohi_cold_brew.webp",
+      "detail": "Brief: Luxury specialty beverage commercial spot → Action: Multiply-blended apothecary bottle branding, hollow outline Z-depth typography, 3D DoF roasted coffee bean parallax, cream parchment color-flip & voice-synced captions → Result: High-craft 24.8s vertical commercial Reel."
+    },
+    {
+      "id": 13,
+      "num": "13",
+      "title": "HDMI Secret Keys Leaked",
+      "mode": "pulse",
+      "src": "videos/13_hdmi_secret_keys.mp4",
+      "poster": "videos/posters/13_hdmi_secret_keys.webp",
+      "detail": "Brief: Investigative tech documentary intro → Action: Obsidian-and-copper 3D hardware staging, shallow-DoF document highlights, radial hex tunnel, 303-port matrix morph & voice-synced dark electronic score → Result: 63s widescreen 3D motion documentary."
+    },
+    {
+      "id": 14,
+      "num": "14",
+      "title": "78 Minutes: CrowdStrike Outage",
+      "mode": "ops",
+      "src": "videos/14_crowdstrike_78_minutes.mp4",
+      "poster": "videos/posters/14_crowdstrike_78_minutes.webp",
+      "detail": "Brief: Tech-infrastructure mini-documentary pilot → Action: Arctic steel-blue blueprint diagrams, 21-vs-20 memory fault animation, Ring 0 kernel shockwave, global telemetry cascade & voice-synced clinical score → Result: 81s widescreen investigative documentary."
+    },
+    {
+      "id": 15,
+      "num": "15",
+      "title": "Why the Pantheon Still Stands",
+      "mode": "pulse",
+      "src": "videos/15_pantheon_concrete_secret.mp4",
+      "poster": "videos/posters/15_pantheon_concrete_secret.webp",
+      "detail": "Brief: Architecture & structural engineering short-form Reel → Action: Swiss blueprint & technical HUD motion, drafting-paper color-flip, museum dome & volcanic stone cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 27.6s vertical motion documentary."
+    },
+    {
+      "id": 16,
+      "num": "16",
+      "title": "The Decoy Effect Trap",
+      "mode": "pulse",
+      "src": "videos/16_decoy_effect_trap.mp4",
+      "poster": "videos/posters/16_decoy_effect_trap.webp",
+      "detail": "Brief: Behavioral psychology & pricing design short-form Reel → Action: Clean white-space animated pricing-tier UI cards, obsidian dark-mode flips, studio popcorn & matte chess knight cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-retention 25.0s vertical explainer Reel."
+    },
+    {
+      "id": 17,
+      "num": "17",
+      "title": "Velox Pay — Spatial UI Spec Ad",
+      "mode": "pulse",
+      "src": "videos/17_velox_spatial_ui.mp4",
+      "poster": "videos/posters/17_velox_spatial_ui.webp",
+      "detail": "Brief: SaaS & fintech 3D spatial UI spec ad → Action: Dark-mode midnight carbon frosted glassmorphic cards, laser-etched titanium card & frosted wireframe globe cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 20.8s vertical product launch Reel."
+    },
+    {
+      "id": 18,
+      "num": "18",
+      "title": "Why Watches Stop at 10:10",
+      "mode": "edit",
+      "src": "videos/18_ten_ten_watch_rule.mp4",
+      "poster": "videos/posters/18_ten_ten_watch_rule.webp",
+      "detail": "Brief: Visual design & horology craft breakdown Reel → Action: British racing green & alabaster ivory magazine color-flip, keyed luxury dress watch & rotating Swiss balance wheel cutouts, golden symmetry protractor overlay, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 29.0s vertical design essay."
+    },
+    {
+      "id": 19,
+      "num": "19",
+      "title": "Why Plane Windows Are Round",
+      "mode": "pulse",
+      "src": "videos/19_round_airplane_windows.mp4",
+      "poster": "videos/posters/19_round_airplane_windows.webp",
+      "detail": "Brief: Aerospace engineering forensics short-form Reel → Action: Stratosphere charcoal & cockpit paper color-flip, animated 90-degree corner fatigue stress simulation, keyed 1950s brushed-aluminum jet & riveted oval fuselage window cutouts, official Kael Builds Isometric KB Block v2 branding & voice-synced captions → Result: High-craft 26.4s vertical engineering documentary."
+    },
+    {
+      "id": 20,
+      "num": "20",
+      "title": "Why Concert Halls Sound Alive",
+      "mode": "edit",
+      "src": "videos/20_acoustic_hall_secret.mp4",
+      "poster": "videos/posters/20_acoustic_hall_secret.webp",
+      "detail": "Architectural acoustics motion breakdown exploring why 1870 wooden concert halls outperform million-dollar speakers through carved-plaster diffusion and a golden 2.0-second RT60 decay profile."
+    },
+    {
+      "id": 21,
+      "num": "21",
+      "title": "Why 3 Milliseconds Cost $300M",
+      "mode": "edit",
+      "src": "videos/21_three_millisecond_tunnel.mp4",
+      "poster": "videos/posters/21_three_millisecond_tunnel.webp",
+      "detail": "Financial infrastructure motion breakdown detailing the 827-mile laser-straight fiber-optic tunnel blasted through the Allegheny Mountains to shave 3 milliseconds off Chicago-to-New-Jersey market execution."
+    },
+    {
+      "id": 22,
+      "num": "22",
+      "title": "Why Bees Build Hexagons",
+      "mode": "edit",
+      "src": "videos/22_honeycomb_math_secret.mp4",
+      "poster": "videos/posters/22_honeycomb_math_secret.webp",
+      "detail": "Botanical geometry motion breakdown proving why honeybee hexagonal cells pack maximum area with 18% less wax than squares, fifty million years before Thomas Hales' 1999 proof."
+    },
+    {
+      "id": 23,
+      "num": "23",
+      "title": "Why Subway Maps Lie To You",
+      "mode": "edit",
+      "src": "videos/23_subway_map_illusion.mp4",
+      "poster": "videos/posters/23_subway_map_illusion.webp",
+      "detail": "Information design breakdown of Harry Beck's 1931 London Underground diagram, showing how replacing geographic reality with 45-degree and 90-degree circuit topology transformed modern transit wayfinding."
+    },
+    {
+      "id": 24,
+      "num": "24",
+      "title": "Pulse OS — Spatial SaaS Launch",
+      "mode": "edit",
+      "src": "videos/24_pulse_saas_launch.mp4",
+      "poster": "videos/posters/24_pulse_saas_launch.webp",
+      "detail": "Clean white-space SaaS product launch spec ad with an Obsidian Night spatial UI flip, showcasing magnetic tab consolidation, live Kanban velocity, and a 42ms Command-K workflow engine."
+    },
+    {
+      "id": 25,
+      "num": "25",
+      "title": "The 1951 Scream Hidden In 400 Movies",
+      "mode": "edit",
+      "src": "videos/25_wilhelm_scream_secret.mp4",
+      "poster": "videos/posters/25_wilhelm_scream_secret.webp",
+      "detail": "Cinema sound-archive documentary tracing how a 1.2-second 1951 studio tape sat in Warner Bros.' vault for 26 years before Star Wars sound designer Ben Burtt turned the Wilhelm Scream into Hollywood's favorite inside joke."
+    },
+    {
+      "id": 26,
+      "num": "26",
+      "title": "Solis Botanica — Golden Hour Serum",
+      "mode": "edit",
+      "src": "videos/26_solis_botanica_ad.mp4",
+      "poster": "videos/posters/26_solis_botanica_ad.webp",
+      "detail": "Luxury botanical skincare commercial combining 5-layer studio photo-manipulation, Multiply-blended packaging, Z-depth hollow display typography, split-screen clinical specs, and speech-synced motion."
+    },
+    {
+      "id": 27,
+      "num": "27",
+      "title": "The 3-Layer Depth Trick",
+      "mode": "edit",
+      "src": "videos/27_three_layer_depth_tutorial.mp4",
+      "poster": "videos/posters/27_three_layer_depth_tutorial.webp",
+      "detail": "Graphic design tutorial Reel demonstrating 3-layer Z-depth poster compositing with Swiss blueprint grids, hollow and solid display typography, studio sneaker cutouts, foreground accents, and a live before-and-after split wipe."
+    },
+    {
+      "id": 28,
+      "num": "28",
+      "title": "Solaris Sound Fest 2027",
+      "mode": "edit",
+      "src": "videos/28_solaris_fest_teaser.mp4",
+      "poster": "videos/posters/28_solaris_fest_teaser.webp",
+      "detail": "Live music festival teaser & lineup motion poster — 5-strip neon colorblock DJ ticker, holographic turntable cutout, 128 BPM reactive EQ bars, and early-bird pass drop."
+    },
+    {
+      "id": 29,
+      "num": "29",
+      "title": "Kuro Matcha Bar — First Harvest",
+      "mode": "edit",
+      "src": "videos/29_kuro_matcha_promo.mp4",
+      "poster": "videos/posters/29_kuro_matcha_promo.webp",
+      "detail": "Food & beverage commercial motion ad — Kyoto washi-cream to forest-jade color-flip, Z-depth iced ceremonial matcha hero, ceramic chawan & bamboo whisk cutout, animated tasting meters, and seasonal drop card."
+    },
+    {
+      "id": 30,
+      "num": "30",
+      "title": "Pulse Pay 2.0 — App Launch",
+      "mode": "edit",
+      "src": "videos/30_pulse_pay_app_launch.mp4",
+      "poster": "videos/posters/30_pulse_pay_app_launch.webp",
+      "detail": "Mobile fintech app launch & dark-mode 3D spatial UI showcase — brushed titanium metal card cutout, live 4-way bill-split settlement UI, smart vaults dashboard, and real-time spend sparkline."
+    },
+    {
+      "id": 31,
+      "num": "31",
+      "title": "AeroStride V4 — Signal Carbon Pack",
+      "mode": "edit",
+      "src": "videos/31_aerostride_sneaker_drop.mp4",
+      "poster": "videos/posters/31_aerostride_sneaker_drop.webp",
+      "detail": "Athletic footwear & limited sneaker drop hype commercial — raw concrete lookbook opening, signal-orange color-flip, floating carbon-plate runner cutout, engineering telemetry cards, and tactile shoebox release label."
+    },
+    {
+      "id": 32,
+      "num": "32",
+      "title": "The Floating Dome — Florence 1420",
+      "mode": "edit",
+      "src": "videos/32_florence_dome_story.mp4",
+      "poster": "videos/posters/32_florence_dome_story.webp",
+      "detail": "Architectural history mini-documentary — archival vellum exhibition opening, full-bleed Tuscan terracotta 45.5m span ruler, espresso engineering breakdown of Brunelleschi's double-shell herringbone dome, and museum exhibition placard."
+    },
+    {
+      "id": 33,
+      "num": "33",
+      "title": "SONIC-09 — Pocket Synthesizer",
+      "mode": "edit",
+      "src": "videos/33_sonic09_synth_visualizer.mp4",
+      "poster": "videos/posters/33_sonic09_synth_visualizer.webp",
+      "detail": "Industrial audio hardware product launch & reactive visualizer — anodized silver-chalk dot-matrix opening with oscilloscope waveform, electric cobalt 24-band spectrum analyzer, live chasing 16-step LED sequencer deck, and pre-order spec card."
+    },
+    {
+      "id": 34,
+      "num": "34",
+      "title": "Valkyrie FC — 2027 Midnight Gold Kit",
+      "mode": "edit",
+      "src": "videos/34_valkyrie_jersey_drop.mp4",
+      "poster": "videos/posters/34_valkyrie_jersey_drop.webp",
+      "detail": "Sports apparel & sublimation jersey drop hype reel — obsidian stadium floodlight reveal, metallic championship-gold color-flip, royal-emerald kit tech breakdown, and woven collector hang-tag drop card."
+    },
+    {
+      "id": 35,
+      "num": "35",
+      "title": "Kyoto in Four Layers — Paper Diorama",
+      "mode": "edit",
+      "src": "videos/35_kyoto_paper_diorama.mp4",
+      "poster": "videos/posters/35_kyoto_paper_diorama.webp",
+      "detail": "3D paper-cutout shadowbox diorama & travel mini-reel — cotton-paper frame with handcrafted five-story pagoda sculpture, vermilion concentric paper-ring color-flip, cedar-indigo night-lantern itinerary, and stamped travel postcard."
+    }
+  ]
+}
