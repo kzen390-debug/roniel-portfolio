@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-30",
-  "total": 89,
+  "total": 90,
   "items": [
+    {
+      "id": 90,
+      "num": "90",
+      "title": "KINETA EV-01 — Urban Transit Illuminated Lightbox Campaign",
+      "shortTitle": "KINETA EV-01",
+      "category": "OUTDOOR CAMPAIGN",
+      "group": "Posters & Campaigns",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/90-outdoor-lightbox-kineta-ev01.webp",
+      "src": "assets/designs/90-outdoor-lightbox-kineta-ev01.jpg",
+      "alt": "KINETA EV-01 urban electric commuter bicycle outdoor transit MUPI illuminated glass lightbox campaign mounted on a dark board-formed concrete metro station wall with electric acid-lime typography, diagonal acrylic glass reflections, and wet floor glow",
+      "desc": "Out-of-home architectural transit MUPI lightbox campaign for electric mobility brand Kineta EV-01, pairing matte obsidian carbon monocoque e-bike photography with electric acid-lime Swiss typography, machined anodized aluminum framing, and realistic acrylic glass reflections.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 89,
       "num": "89",
