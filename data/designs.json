@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-30",
-  "total": 93,
+  "total": 94,
   "items": [
+    {
+      "id": 94,
+      "num": "94",
+      "title": "KRAFTWERK NORD — Industrial Architecture Brand Identity & Stationery System",
+      "shortTitle": "KRAFTWERK NORD",
+      "category": "BRAND IDENTITY",
+      "group": "Product & Brand",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/94-brand-identity-kraftwerk-nord.webp",
+      "src": "assets/designs/94-brand-identity-kraftwerk-nord.jpg",
+      "alt": "KRAFTWERK NORD Copenhagen architectural engineering brand identity and stationery flat-lay on poured concrete featuring matte carbon monogram grid board, Nordhavn Timber Hall CAD project dossier with signal-orange spine, duplex business cards, RAL color swatch specimen, machined drafting pencil, and aluminum scale ruler",
+      "desc": "Modular architectural brand identity and stationery suite for Copenhagen studio Kraftwerk Nord, pairing a matte-carbon KN geometric monogram construction board, Nordhavn Timber Hall CAD elevation project dossier with signal-orange spine, duplex business cards, and RAL color and typography specimen cards on poured concrete.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 93,
       "num": "93",
