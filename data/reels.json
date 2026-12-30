@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T02:44:00Z",
-  "total": 39,
+  "updatedAt": "2026-12-30T05:16:00Z",
+  "total": 40,
   "items": [
     {
       "id": 1,
@@ -353,6 +353,15 @@
       "src": "videos/39_koro_matcha_yuzu_ad.mp4",
       "poster": "videos/posters/39_koro_matcha_yuzu_ad.webp",
       "detail": "Sunlit Japanese craft beverage launch commercial featuring a frosted jade-and-cream matcha can, orbiting yuzu citrus and crystal ice splash parallax, Z-depth display typography, Shibuya city-pop score, and synced narration."
+    },
+    {
+      "id": 40,
+      "num": "40",
+      "title": "PULSE OS — Spatial Focus Companion",
+      "mode": "Spatial UI App Launch Film",
+      "src": "videos/40_pulse_os_app_launch.mp4",
+      "poster": "videos/posters/40_pulse_os_app_launch.webp",
+      "detail": "Spatial glassmorphism mobile app launch film featuring a live-animated titanium device interface, frosted indigo-coral 3D glass torus, floating flow-ring and habit-streak widgets, Z-depth display typography, and synced keynote narration."
     }
   ]
 }
