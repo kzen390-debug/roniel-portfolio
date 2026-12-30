@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 97,
+  "total": 98,
   "items": [
+    {
+      "id": 98,
+      "num": "98",
+      "title": "ATELIER VEST — Nordic Stoneware & Objects Responsive Web Showcase",
+      "shortTitle": "ATELIER VEST",
+      "category": "WEB DESIGN",
+      "group": "UI & Web",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/98-web-design-atelier-vest.webp",
+      "src": "assets/designs/98-web-design-atelier-vest.jpg",
+      "alt": "ATELIER VEST responsive e-commerce website showcase for Bornholm Nordic stoneware ceramics featuring a desktop browser hero with Cormorant Garamond editorial typography and travertine plinth photography, an overlapping mobile viewport with quick-add checkout bar, and a 12-column responsive design system card",
+      "desc": "Responsive e-commerce web design showcase for Bornholm stoneware studio Atelier Vest, uniting a desktop editorial storefront and overlapping mobile viewport with wood-fired ceramic photography, Cormorant Garamond typography, fluid 12/8/4-column breakpoint grids, UI color tokens, and Core Web Vitals targets.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 97,
       "num": "97",
