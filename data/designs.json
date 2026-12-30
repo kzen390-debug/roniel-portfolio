@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-30",
-  "total": 90,
+  "total": 91,
   "items": [
+    {
+      "id": 91,
+      "num": "91",
+      "title": "VELO MONTE — Passo Giau '26 Pro Aero Cycling Jersey Board",
+      "shortTitle": "VELO MONTE",
+      "category": "APPAREL & JERSEY",
+      "group": "Apparel & Merch",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/91-apparel-jersey-velo-monte.webp",
+      "src": "assets/designs/91-apparel-jersey-velo-monte.jpg",
+      "alt": "VELO MONTE Passo Giau 26 pro aero cycling jersey flat-lay technical apparel board on warm travertine stone featuring deep burgundy-plum and ivory micro-mesh fabric with burnt-apricot stripe, physically blended sublimation prints, technical callout leaders, and official kit color swatches",
+      "desc": "Technical cycling apparel presentation board for Velo Monte Dolomiti, blending sublimation chest and sleeve graphics directly into 115gsm Italian micro-mesh folds on warm travertine alongside race-fit callouts and kit swatches.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 90,
       "num": "90",
