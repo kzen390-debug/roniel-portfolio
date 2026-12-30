@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-30",
-  "total": 94,
+  "total": 95,
   "items": [
+    {
+      "id": 95,
+      "num": "95",
+      "title": "DESERT OF GLASS — Atacama Observatory 35mm Cinema Title Frame",
+      "shortTitle": "DESERT OF GLASS",
+      "category": "MOTION STYLEFRAME",
+      "group": "Infographics & Motion",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/95-motion-styleframe-desert-of-glass.webp",
+      "src": "assets/designs/95-motion-styleframe-desert-of-glass.jpg",
+      "alt": "DESERT OF GLASS 35mm anamorphic cinema title styleframe by Atelier Lumen showing Atacama Desert radio telescopes under cobalt twilight sky with optical halation typography, three synchronized sequence beat keyframes, cubic-bezier easing curve, keyframe timeline tracks, and Kodak Vision3 500T color grade swatches",
+      "desc": "Broadcast and cinema main-title motion styleframe for Atelier Lumen's Atacama documentary, pairing a 2.39:1 anamorphic 35mm radio-telescope twilight frame with optical halation title lockup, three synchronized sequence beats, cubic-bezier velocity curve, keyframe timeline telemetry, and Kodak Vision3 500T grade specifications.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 94,
       "num": "94",
