@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-30",
-  "total": 92,
+  "total": 93,
   "items": [
+    {
+      "id": 93,
+      "num": "93",
+      "title": "SORA KYOTO — Autumn Kaiseki Tasting Menu & Sake Pairing Suite",
+      "shortTitle": "SORA KYOTO",
+      "category": "RESTAURANT MENU",
+      "group": "Editorial & Print",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/93-restaurant-menu-sora-kyoto.webp",
+      "src": "assets/designs/93-restaurant-menu-sora-kyoto.jpg",
+      "alt": "SORA KYOTO Autumn Kaiseki eight-course tasting menu on warm Echizen washi cotton stock with celadon sake pairing card, brushed brass clip, Bizen stoneware cup, and crimson maple leaf on charred cedar wood",
+      "desc": "Fine-dining print suite for SORA Kyoto featuring an eight-course Autumn Kaiseki tasting menu on handmade Echizen washi stock paired with a celadon-parchment sake pairing card, vermilion hanko seal, and brushed brass clip photographed on charred Japanese cedar.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 92,
       "num": "92",
