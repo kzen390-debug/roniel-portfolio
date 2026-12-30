@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 99,
+  "total": 100,
   "items": [
+    {
+      "id": 100,
+      "num": "100",
+      "title": "SOLAR CACAO — Bahia Single-Origin Harvest Packaging System",
+      "shortTitle": "SOLAR CACAO",
+      "category": "PACKAGING DESIGN",
+      "group": "Product & Brand",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/100-packaging-design-solar-cacao.webp",
+      "src": "assets/designs/100-packaging-design-solar-cacao.jpg",
+      "alt": "SOLAR CACAO overhead packaging design flat-lay on sunlit travertine limestone showing terracotta 74 percent dark estate bar, warm ochre 58 percent golden roast bar, and dark espresso 82 percent gold-foil rigid slipcase with broken dark chocolate squares and roasted cacao nibs",
+      "desc": "Artisanal single-origin bean-to-bar chocolate packaging system for Solar Cacao in Ilhéus, Bahia, photographed on warm travertine with Z-depth occluded letterpress and hot-foil typography across 320gsm terracotta, ochre, and espresso cotton-paper wrappers plus a rigid tasting slipcase.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 99,
       "num": "99",
