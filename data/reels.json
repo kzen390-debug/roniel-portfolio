@@ -1,7 +1,7 @@
 {
   "version": 2,
   "updatedAt": "2026-12-30T13:04:00Z",
-  "total": 41,
+  "total": 42,
   "items": [
     {
       "id": 1,
@@ -370,6 +370,15 @@
       "mode": "Event Teaser & Kinetic Poster",
       "src": "videos/41_solstice_festival_teaser.mp4",
       "poster": "videos/posters/41_solstice_festival_teaser.webp",
+      "detail": "High-energy 128 BPM electronic festival teaser featuring a beat-pulsing liquid-chrome 3D sunburst sculpture, sweeping 360-degree laser beams, live reactive equalizer bars, Z-depth poster typography, and synced trailer voiceover."
+    },
+    {
+      "id": 42,
+      "num": "42",
+      "title": "POSTER MAKEOVER — 3 Fixes That Turn Flat Flyers Into Studio Art",
+      "poster": "videos/posters/42_poster_makeover_tutorial.webp",
+      "src": "videos/42_poster_makeover_tutorial.mp4",
+      "mode": "Event Teaser & Kinetic Poster",
       "detail": "High-energy 128 BPM electronic festival teaser featuring a beat-pulsing liquid-chrome 3D sunburst sculpture, sweeping 360-degree laser beams, live reactive equalizer bars, Z-depth poster typography, and synced trailer voiceover."
     }
   ]
