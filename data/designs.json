@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 98,
+  "total": 99,
   "items": [
+    {
+      "id": 99,
+      "num": "99",
+      "title": "MONOLITH QUARTERLY — Issue 14: Coastal Brutalism Print Magazine Spread",
+      "shortTitle": "MONOLITH QUARTERLY",
+      "category": "MAGAZINE SPREAD",
+      "group": "Editorial & Print",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/99-magazine-spread-monolith-quarterly.webp",
+      "src": "assets/designs/99-magazine-spread-monolith-quarterly.jpg",
+      "alt": "MONOLITH QUARTERLY Issue 14 open Smyth-sewn print magazine spread on dark slate featuring Salt, Fog & Cast Stone architectural journalism with drop cap and pull quote on the left page and a full-bleed photograph of a cantilevered coastal brutalist concrete pavilion over North Atlantic waves on the right page",
+      "desc": "Editorial print magazine spread for Monolith Quarterly Issue 14 photographed on dark matte slate, pairing a two-column Swiss feature layout with Cormorant Garamond headline, drop cap, and coastal brutalism essay opposite a full-bleed cantilevered concrete cliff pavilion plate with realistic spine-gutter shading.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 98,
       "num": "98",
