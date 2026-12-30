@@ -1,8 +1,24 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30",
-  "total": 96,
+  "updatedAt": "2026-12-31",
+  "total": 97,
   "items": [
+    {
+      "id": 97,
+      "num": "97",
+      "title": "CHAMONIX '74 — Heritage Alpine Heavyweight Crewneck & Capsule Board",
+      "shortTitle": "CHAMONIX '74",
+      "category": "APPAREL & MERCH",
+      "group": "Apparel & Merch",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/97-apparel-capsule-chamonix-74.webp",
+      "src": "assets/designs/97-apparel-capsule-chamonix-74.jpg",
+      "alt": "CHAMONIX '74 heritage alpine winter capsule flat-lay featuring a 480gsm oatmeal-heather French terry crewneck sweatshirt with fabric-blended two-ink glacier cobalt and crimson Mont Blanc Alpine Club chest crest screenprint, woven navy satin neck label, and garment ink and construction specifications on pale stone",
+      "desc": "Heritage winter apparel capsule board for Chamonix '74 featuring a 480gsm oatmeal-heather French terry crewneck sweatshirt with fold-warped two-ink water-based discharge chest crest screenprint, woven navy satin neck label, and Portuguese cotton construction and ink swatch specifications.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 96,
       "num": "96",
