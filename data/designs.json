@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 102,
+  "total": 103,
   "items": [
+    {
+      "id": 103,
+      "num": "103",
+      "title": "SOLSTICE BOTANICAL — Mojave Sun-Dial Heavyweight Sage Oversized Tee",
+      "shortTitle": "SOLSTICE BOTANICAL",
+      "category": "STREETWEAR APPAREL",
+      "group": "Apparel & Merch",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/103-streetwear-apparel-solstice-botanical.webp",
+      "src": "assets/designs/103-streetwear-apparel-solstice-botanical.jpg",
+      "alt": "SOLSTICE BOTANICAL back-view overhead flat-lay of a washed olive-sage 260gsm heavyweight oversized cotton tee featuring a bone-cream and terracotta screenprinted Mojave celestial sun-dial arch, desert agave engraving, SOLSTICE serif display wordmark, and lookbook fabric and ink swatches",
+      "desc": "Garment-dyed 260gsm heavyweight oversized streetwear tee for Solstice Botanical Conservatory, featuring a two-color bone-cream and terracotta Mojave sun-dial and desert agave back print blended into real cotton-jersey folds with lookbook material swatches.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 102,
       "num": "102",
