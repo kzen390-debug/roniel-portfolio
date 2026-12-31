@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 104,
+  "total": 105,
   "items": [
+    {
+      "id": 105,
+      "num": "105",
+      "title": "RAVELLO GUIDE — Amalfi Cliffside Architecture Tri-Fold Brochure",
+      "shortTitle": "RAVELLO GUIDE",
+      "category": "TRAVEL BROCHURE",
+      "group": "Editorial & Print",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/105-travel-brochure-ravello-guide.webp",
+      "src": "assets/designs/105-travel-brochure-ravello-guide.jpg",
+      "alt": "RAVELLO GUIDE overhead flat-lay of an open three-panel cream cotton-stock tri-fold travel brochure on dark walnut timber featuring Four Landmarks walking route on panel one, a sunlit Ravello limestone arch and Tyrrhenian Sea photograph above RAVELLO serif typography on panel two, and an Amalfi to Minori coastal schematic map with visitor practicalities on panel three",
+      "desc": "Editorial three-panel accordion-fold travel brochure for Ravello on the Amalfi Coast photographed on dark walnut timber, pairing a four-landmark walking loop, sunlit limestone-arch photography, and a coastal schematic map blended with physical fold-valley shading on 190gsm uncoated cotton stock.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 104,
       "num": "104",
