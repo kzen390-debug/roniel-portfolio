@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31T04:44:03Z",
-  "total": 44,
+  "updatedAt": "2026-12-31T09:22:01Z",
+  "total": 45,
   "items": [
     {
       "id": 1,
@@ -398,6 +398,15 @@
       "src": "videos/44_kurota_ramen_commercial.mp4",
       "poster": "videos/posters/44_kurota_ramen_commercial.webp",
       "detail": "Artisanal Japanese culinary commercial featuring a washi-cream 18-hour simmer dial opening, a charcoal-lacquer and molten-amber color-flip, a macro tonkotsu ramen bowl with Z-depth display typography, animated rising steam wisps, timed ingredient callout pins, a Tokyo kitchen spec ticket, and synced narration."
+    },
+    {
+      "id": 45,
+      "num": "45",
+      "title": "KRONOS MASTERS 2027 — Manila Esports Finals",
+      "mode": "Esports Championship Hype & Broadcast Promo",
+      "src": "videos/45_kronos_masters_esports.mp4",
+      "poster": "videos/posters/45_kronos_masters_esports.webp",
+      "detail": "Tactical concrete-to-obsidian arena broadcast promo featuring Z-depth trophy layering, animated $500,000 prize counter, live Semi-Finals to Grand Finals bracket, voice-synced captions, and custom 132 BPM electronic esports anthem."
     }
   ]
 }
