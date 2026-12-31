@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 100,
+  "total": 101,
   "items": [
+    {
+      "id": 101,
+      "num": "101",
+      "title": "OPTIK WETZLAR — Anatomy of 35mm Mechanical Rangefinder Cutaway Infographic",
+      "shortTitle": "OPTIK WETZLAR",
+      "category": "DATA INFOGRAPHIC",
+      "group": "Infographics & Motion",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/101-data-infographic-optik-wetzlar.webp",
+      "src": "assets/designs/101-data-infographic-optik-wetzlar.jpg",
+      "alt": "OPTIK WETZLAR Technical Atlas 101 editorial cutaway infographic on warm archival drafting cream featuring an exploded isometric 35mm mechanical rangefinder camera with six orthogonal numbered callouts, focal-plane shutter exposure bar chart, optical MTF contrast curve plot, and hardware mass distribution bar",
+      "desc": "Swiss archival technical cutaway infographic for Optik Wetzlar Caliber M-35 on gridded drafting stock, pairing an exploded isometric 35mm mechanical rangefinder assembly and six numbered callouts with focal-plane shutter duration bars, 35mm f/1.4 MTF contrast curves, and a 620g mass breakdown.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 100,
       "num": "100",
