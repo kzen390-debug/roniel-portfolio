@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 109,
+  "total": 110,
   "items": [
+    {
+      "id": 110,
+      "num": "110",
+      "title": "STRATA GEO — Geospatial Lidar & Terrain Intelligence Responsive Web Showcase",
+      "shortTitle": "STRATA GEO",
+      "category": "WEB DESIGN",
+      "group": "UI & Web",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/110-web-design-strata-geo.webp",
+      "src": "assets/designs/110-web-design-strata-geo.jpg",
+      "alt": "STRATA GEO responsive web design showcase board featuring a minimalist desktop browser hero with Map Terrain In Real Time typography, a dark basalt 3D Alpine lidar terrain viewport with chartreuse-lime contour lines and elevation telemetry, a three-column feature strip, a forest-obsidian design system token card for Space Grotesk and Courier Prime, and a matching mobile smartphone viewport",
+      "desc": "Responsive desktop and mobile SaaS web design showcase for Strata Geo, pairing a Swiss-grid browser hero, a 3D Alpine lidar terrain relief viewport with live elevation telemetry, a dark forest-obsidian design system token card, and a responsive mobile viewport.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 109,
       "num": "109",
