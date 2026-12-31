@@ -1,8 +1,24 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31",
-  "total": 108,
+  "updatedAt": "2027-01-01",
+  "total": 109,
   "items": [
+    {
+      "id": 109,
+      "num": "109",
+      "title": "ATLETICO MARINA — 2027 Heritage Away Football Kit & Crest Spec Board",
+      "shortTitle": "ATLETICO MARINA",
+      "category": "SPORTSWEAR KIT",
+      "group": "Apparel & Merch",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/109-sportswear-kit-atletico-marina.webp",
+      "src": "assets/designs/109-sportswear-kit-atletico-marina.jpg",
+      "alt": "ATLETICO MARINA 2027 heritage away football kit studio flat-lay presentation board showing a chalk-white 210gsm jacquard athletic shirt with navy and vermilion rib-knit V-neck collar and cuffs, fabric-blended Kinetik maker emblem, Atletico Marina 1927 shield crest, Lumenia Milano chest sponsor, hem jock-tag, 1:1 enlarged crest detail box, garment spec list, and three-color palette swatches on cool-gray studio paper",
+      "desc": "Editorial sportswear presentation board for Atletico Marina's 2027 heritage away football shirt, combining a chalk-white 210gsm jacquard flat-lay with fabric-blended club crest, Kinetik maker mark, Lumenia sponsor lockup, 1:1 crest detail inset, and three-tone palette specification.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 108,
       "num": "108",
