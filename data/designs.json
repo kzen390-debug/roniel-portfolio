@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 101,
+  "total": 102,
   "items": [
+    {
+      "id": 102,
+      "num": "102",
+      "title": "NOCTURNE BLUE — Quarteto Azul Lisbon Midnight Jazz Concert Poster",
+      "shortTitle": "NOCTURNE BLUE",
+      "category": "CONCERT POSTER",
+      "group": "Posters & Campaigns",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/102-concert-poster-quarteto-azul.webp",
+      "src": "assets/designs/102-concert-poster-quarteto-azul.jpg",
+      "alt": "NOCTURNE BLUE concert poster for Quarteto Azul live at Teatro São Luiz in Lisboa featuring a cobalt-lit 35mm portrait of a tenor saxophonist layered in front of an electric ultramarine slab, giant ivory NOCTURNE display type, hollow acid-lime BLUE lettering, and a Swiss quartet personnel grid",
+      "desc": "Reid Miles-inspired midnight jazz concert poster for Quarteto Azul at Teatro São Luiz in Lisboa, interleaving a cobalt-lit 35mm tenor saxophonist portrait in Z-depth over an electric ultramarine slab, monumental ivory and hollow acid-lime display typography, and a Swiss personnel schedule.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 101,
       "num": "101",
