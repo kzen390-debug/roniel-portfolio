@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 105,
+  "total": 106,
   "items": [
+    {
+      "id": 106,
+      "num": "106",
+      "title": "TALLER BARRO — Mexico City Architectural Clay & Lime-Plaster Brand Identity",
+      "shortTitle": "TALLER BARRO",
+      "category": "BRAND IDENTITY",
+      "group": "Product & Brand",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/106-brand-identity-taller-barro.webp",
+      "src": "assets/designs/106-brand-identity-taller-barro.jpg",
+      "alt": "TALLER BARRO overhead studio flat-lay on honed travertine stone showcasing a 350gsm deckled cotton architectural material specification letterhead, stacked raw terracotta and bone-white letterpress business cards for Sofia Mendoza in Roma Norte Mexico City, a blind-debossed terracotta clay tile sample, a brushed-brass scale ruler, and four studio color swatches",
+      "desc": "Tactile brand identity and architectural stationery suite for Taller Barro in Mexico City, pairing a 350gsm deckled cotton material specification sheet, raw terracotta and cotton letterpress business cards, a blind-debossed clay tile swatch, and specimen palette chips on sunlit honed travertine.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 105,
       "num": "105",
