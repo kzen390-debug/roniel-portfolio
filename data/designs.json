@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 103,
+  "total": 104,
   "items": [
+    {
+      "id": 104,
+      "num": "104",
+      "title": "SONAR FIELD — Tactile Acoustic Field-Recorder Mobile App UI/UX",
+      "shortTitle": "SONAR FIELD",
+      "category": "MOBILE APP UI/UX",
+      "group": "UI & Web",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/104-mobile-app-ui-sonar-field.webp",
+      "src": "assets/designs/104-mobile-app-ui-sonar-field.jpg",
+      "alt": "SONAR FIELD dual matte-black titanium smartphone showcase on pale architectural concrete displaying a dark OLED 24-bit acoustic field-recorder UI with live FFT waveform, rotary gain dial, stereo VU meters, and Field Archive take library with International Orange hardware accents",
+      "desc": "Hardware-inspired iOS mobile app UI/UX showcase for Sonar Field photographed on cool architectural concrete, pairing a live 96kHz acoustic waveform recorder, rotary input-gain dial, and stereo VU meter with a lossless Field Archive library and OLED design-system tokens.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 103,
       "num": "103",
