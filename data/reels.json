@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-30T16:52:23Z",
-  "total": 42,
+  "updatedAt": "2026-12-31T03:17:26Z",
+  "total": 43,
   "items": [
     {
       "id": 1,
@@ -380,6 +380,15 @@
       "src": "videos/42_poster_makeover_tutorial.mp4",
       "poster": "videos/posters/42_poster_makeover_tutorial.webp",
       "detail": "A 3-step graphic design breakdown transforming a flat promo flyer into a studio-grade sneaker poster using Swiss grid hierarchy, true Z-depth typography interleaving, directional cobalt rim light, 35mm film grain, and an animated Before/After split-screen wipe."
+    },
+    {
+      "id": 43,
+      "num": "43",
+      "title": "VELVET STATIC — Limited 180g Ruby Vinyl Drop & Visualizer",
+      "mode": "Music Release Promo & Audio Visualizer",
+      "src": "videos/43_velvet_static_vinyl_drop.mp4",
+      "poster": "videos/posters/43_velvet_static_vinyl_drop.webp",
+      "detail": "Audiophile vinyl release promo and real-FFT audio-reactive music visualizer featuring an archival cream-to-velvet obsidian color-flip, a spinning 180g translucent ruby marbled vinyl record with Z-depth typography, an animated chrome tonearm, live 32-band neo-soul spectrum bars, and synced narration."
     }
   ]
 }
