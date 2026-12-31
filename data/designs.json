@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 110,
+  "total": 111,
   "items": [
+    {
+      "id": 111,
+      "num": "111",
+      "title": "MONOLITH QUARTERLY — Nordic Timber & Concrete Architecture Magazine Spread",
+      "shortTitle": "MONOLITH QUARTERLY",
+      "category": "EDITORIAL SPREAD",
+      "group": "Editorial & Print",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/111-editorial-spread-monolith-quarterly.webp",
+      "src": "assets/designs/111-editorial-spread-monolith-quarterly.jpg",
+      "alt": "MONOLITH QUARTERLY Issue 09 architectural print magazine showcase featuring an open Smyth-sewn double-page spread with Light as Structure serif typography, a vermilion drop cap, sunlit Nordic cedar louver and board-formed concrete pavilion photography, a misty fjord pavilion front cover mockup, and a charcoal print production and paper-stock colophon card",
+      "desc": "Editorial print showcase for Monolith Quarterly Issue 09, pairing an open Smyth-sewn architecture spread on uncoated Munken ivory stock with a cantilevered fjord pavilion cover mockup and a charcoal print production colophon.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 110,
       "num": "110",
