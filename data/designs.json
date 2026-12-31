@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 107,
+  "total": 108,
   "items": [
+    {
+      "id": 108,
+      "num": "108",
+      "title": "THE GLASS FERRY — 35mm Art-House Cinema One-Sheet Poster",
+      "shortTitle": "THE GLASS FERRY",
+      "category": "CINEMA POSTER",
+      "group": "Posters & Campaigns",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/108-cinema-poster-the-glass-ferry.webp",
+      "src": "assets/designs/108-cinema-poster-the-glass-ferry.jpg",
+      "alt": "THE GLASS FERRY 35mm art-house cinema poster showing a lone passenger in a dark wool coat sitting inside a warm tungsten-lit vintage ferry cabin gazing through a rain-streaked panoramic window toward dusk emerald-teal islands on the Seto Inland Sea, topped with a Tokyo Film Festival laurel wreath and wide-tracked champagne-ivory Cinzel title above an authentic condensed theatrical billing block",
+      "desc": "Art-house 35mm theatrical one-sheet poster for The Glass Ferry by Takeshi Morita, pairing Kodak Vision3 500T twilight cabin photography with wide-tracked Cinzel display typography, warm optical halation bloom, a custom festival laurel wreath, and a three-line condensed cinema billing block.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 107,
       "num": "107",
