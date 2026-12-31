@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 111,
+  "total": 112,
   "items": [
+    {
+      "id": 112,
+      "num": "112",
+      "title": "KAZE SOUND SYSTEMS — Night Ferry to Naoshima 180g Limited Vinyl Packaging",
+      "shortTitle": "KAZE SOUND SYSTEMS",
+      "category": "VINYL PACKAGING",
+      "group": "Product & Brand",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/112-vinyl-packaging-kaze-sound-systems.webp",
+      "src": "assets/designs/112-vinyl-packaging-kaze-sound-systems.jpg",
+      "alt": "KAZE SOUND SYSTEMS Night Ferry to Naoshima limited 180g vinyl packaging showcase featuring a 12-inch matte tip-on LP jacket with twilight Seto Inland Sea pier photography, a cream Japanese-style Obi strip with catalog SAR-047, a protruding translucent burnt-amber vinyl disc with concentric grooves and center label, and an uncoated cream inner liner insert sheet with Side A and Side B tracklists and pressing specs",
+      "desc": "Limited 180g vinyl packaging and art direction for Kaze Sound Systems on Seto Archive Records, pairing a matte tip-on LP jacket and cream Japanese Obi strip with a translucent burnt-amber pressing and printed inner liner tracklist insert.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 111,
       "num": "111",
