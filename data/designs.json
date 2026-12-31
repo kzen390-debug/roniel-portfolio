@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2026-12-31",
-  "total": 106,
+  "total": 107,
   "items": [
+    {
+      "id": 107,
+      "num": "107",
+      "title": "SVALBARD 78°N — Arctic Documentary Broadcast Title Sequence Styleframes",
+      "shortTitle": "SVALBARD 78°N",
+      "category": "MOTION STYLEFRAME",
+      "group": "Infographics & Motion",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/107-motion-styleframe-svalbard-78n.webp",
+      "src": "assets/designs/107-motion-styleframe-svalbard-78n.jpg",
+      "alt": "SVALBARD 78N broadcast documentary motion styleframe board featuring a 16:9 Arctic glacier hero title frame with SVALBARD display typography masked behind jagged ice spires, hollow outline coordinate echo, three secondary keyframes showing ice-core macro telemetry, a lower-third chyron for Dr. Henrik Lindqvist, and a Nordic end-card lockup above a four-track keyframe timeline and cubic-bezier easing velocity curve",
+      "desc": "Broadcast documentary opening title sequence styleframe board for Svalbard 78N, pairing an anamorphic glacier hero frame with Z-depth typography occluded behind jagged ice peaks, a three-beat keyframe storyboard strip, a four-track motion timeline, and a cubic-bezier easing specification.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 106,
       "num": "106",
