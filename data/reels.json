@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31T03:17:26Z",
-  "total": 43,
+  "updatedAt": "2026-12-31T04:44:03Z",
+  "total": 44,
   "items": [
     {
       "id": 1,
@@ -389,6 +389,15 @@
       "src": "videos/43_velvet_static_vinyl_drop.mp4",
       "poster": "videos/posters/43_velvet_static_vinyl_drop.webp",
       "detail": "Audiophile vinyl release promo and real-FFT audio-reactive music visualizer featuring an archival cream-to-velvet obsidian color-flip, a spinning 180g translucent ruby marbled vinyl record with Z-depth typography, an animated chrome tonearm, live 32-band neo-soul spectrum bars, and synced narration."
+    },
+    {
+      "id": 44,
+      "num": "44",
+      "title": "KUROTA RAMEN — 18-Hour Black Garlic Tonkotsu Commercial",
+      "mode": "Artisanal Culinary Commercial",
+      "src": "videos/44_kurota_ramen_commercial.mp4",
+      "poster": "videos/posters/44_kurota_ramen_commercial.webp",
+      "detail": "Artisanal Japanese culinary commercial featuring a washi-cream 18-hour simmer dial opening, a charcoal-lacquer and molten-amber color-flip, a macro tonkotsu ramen bowl with Z-depth display typography, animated rising steam wisps, timed ingredient callout pins, a Tokyo kitchen spec ticket, and synced narration."
     }
   ]
 }
