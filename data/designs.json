@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 118,
+  "total": 119,
   "items": [
+    {
+      "id": 119,
+      "num": "119",
+      "title": "SONAR DEEP — Documentary Title Sequence & Motion Styleframes",
+      "shortTitle": "SONAR DEEP",
+      "category": "MOTION STYLEFRAME",
+      "group": "Infographics & Motion",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/119-sonar-deep-motion-styleframe.webp",
+      "src": "assets/designs/119-sonar-deep-motion-styleframe.jpg",
+      "alt": "SONAR DEEP documentary broadcast motion-graphics styleframe board featuring deep-sea research submersible cinema title card, hollow-outline typography, sonar HUD telemetry, three sequence keyframes, and cubic-bezier easing curve",
+      "desc": "Broadcast motion-graphics styleframe package for deep-ocean science documentary Sonar Deep, uniting a 4K submersible opening title card with hollow-outline kinetic typography and bathymetric sonar HUD, three sequence keyframes (depth reveal, lower-third, credit slate), and an Expo Out cubic-bezier motion spec.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 118,
       "num": "118",
