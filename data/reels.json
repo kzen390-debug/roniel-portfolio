@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31T09:22:01Z",
-  "total": 45,
+  "updatedAt": "2027-01-01T12:59:36Z",
+  "total": 46,
   "items": [
     {
       "id": 1,
@@ -407,6 +407,15 @@
       "src": "videos/45_kronos_masters_esports.mp4",
       "poster": "videos/posters/45_kronos_masters_esports.webp",
       "detail": "Tactical concrete-to-obsidian arena broadcast promo featuring Z-depth trophy layering, animated $500,000 prize counter, live Semi-Finals to Grand Finals bracket, voice-synced captions, and custom 132 BPM electronic esports anthem."
+    },
+    {
+      "id": 46,
+      "num": "46",
+      "title": "SOLIS BOTANICA — Vitamin C + Sea Buckthorn Serum",
+      "mode": "Luxury Skincare & Botanical Product Commercial",
+      "src": "videos/46_solis_botanica_skincare.mp4",
+      "poster": "videos/posters/46_solis_botanica_skincare.webp",
+      "detail": "Sun-drenched alabaster-to-espresso luxury skincare commercial featuring Z-depth editorial serif typography behind a frosted amber dropper bottle, three clinical botanical active cards, 3-drop ritual & 24-hour antioxidant telemetry, +94% 14-day radiance counter, and warm 106 BPM Rhodes & cello soundtrack."
     }
   ]
 }
