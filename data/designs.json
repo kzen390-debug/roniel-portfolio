@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 112,
+  "total": 113,
   "items": [
+    {
+      "id": 113,
+      "num": "113",
+      "title": "CAL. 402-M — Swiss Mechanical Tourbillon Technical Blueprint Infographic",
+      "shortTitle": "CAL. 402-M",
+      "category": "INFOGRAPHIC",
+      "group": "Infographics & Motion",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/113-infographic-cal-402m-tourbillon.webp",
+      "src": "assets/designs/113-infographic-cal-402m-tourbillon.jpg",
+      "alt": "CAL. 402-M Swiss horological technical blueprint infographic for Atelier Vaucher on deep Prussian cyanotype paper featuring a centered macro mechanical watch movement inside a 60-tick caliper dial, six brass-gold callout leader lines pointing to the mainspring barrel, gear train, ruby bearings, fourth wheel bridge, keyless winding works, and 60-second tourbillon, plus a 72-hour twin-barrel torque curve chart and technical specifications table",
+      "desc": "Prussian cyanotype technical infographic for Atelier Vaucher Cal. 402-M, combining a macro mechanical tourbillon movement with drafted 60-tick caliper rings, six precision component callouts, a 72-hour torque transmission chart, and calibre specs.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 112,
       "num": "112",
