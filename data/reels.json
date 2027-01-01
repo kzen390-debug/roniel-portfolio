@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T16:27:04Z",
-  "total": 47,
+  "updatedAt": "2027-01-01T20:59:05Z",
+  "total": 48,
   "items": [
     {
       "id": 1,
@@ -425,6 +425,15 @@
       "src": "videos/47_vela_pay_app_launch.mp4",
       "poster": "videos/posters/47_vela_pay_app_launch.webp",
       "detail": "Midnight sapphire and electric mint-cobalt fintech app launch featuring a floating brushed titanium metal card, live PHP/USD/JPY/EUR multi-currency spatial glass wallet with 200ms settlement telemetry, 1-tap group split and instant card-freeze controls, and a driving 122 BPM keynote electronica soundtrack."
+    },
+    {
+      "id": 48,
+      "num": "48",
+      "title": "KAZE R-01 — Forged Carbon Electric Cafe Racer",
+      "mode": "Automotive & Industrial EV Spec Commercial",
+      "src": "videos/48_kaze_r01_ebike_launch.mp4",
+      "poster": "videos/posters/48_kaze_r01_ebike_launch.webp",
+      "detail": "Swiss-concrete-to-carbon-asphalt electric motorcycle launch commercial featuring a forged-carbon cafe racer, animated 0–100 km/h (2.9s), 185 Nm torque, and 240 km range dyno telemetry bars, an 18-minute 800V segmented battery charge display, and a 125 BPM industrial synthwave soundtrack."
     }
   ]
 }
