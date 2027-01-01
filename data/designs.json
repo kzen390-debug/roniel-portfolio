@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 123,
+  "total": 124,
   "items": [
+    {
+      "id": 124,
+      "num": "124",
+      "title": "SORA RECORDS — Solstice in Silence 180g Vinyl Packaging Suite",
+      "shortTitle": "SORA RECORDS",
+      "category": "ALBUM PACKAGING",
+      "group": "Product & Brand",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/124-sora-records-vinyl.webp",
+      "src": "assets/designs/124-sora-records-vinyl.jpg",
+      "alt": "Sora Records Solstice in Silence 180g translucent amber vinyl record and 350gsm uncoated cotton gatefold sleeve with vermilion Pantone 1795 C Japanese Obi strip, custom Side A center label, and tracklist liner insert on pale alabaster stone.",
+      "desc": "Physical 12-inch vinyl packaging suite for Sora Records Archive Edition 014 (Kenji Takahashi — Solstice in Silence), combining a 350gsm cotton jacket with Swiss-Japanese acoustic horizon artwork, a vermilion Pantone 1795 C Obi strip, a 180g translucent amber disc, and a matching Side A/B liner insert and pressing spec sheet.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 123,
       "num": "123",
