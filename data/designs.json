@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 114,
+  "total": 115,
   "items": [
+    {
+      "id": 115,
+      "num": "115",
+      "title": "KORO WORKWEAR — Silence in Motion 280GSM Heavyweight Streetwear Tee & Tech Pack",
+      "shortTitle": "KORO WORKWEAR",
+      "category": "STREETWEAR MERCH",
+      "group": "Apparel & Merch",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/115-streetwear-merch-koro-workwear.webp",
+      "src": "assets/designs/115-streetwear-merch-koro-workwear.jpg",
+      "alt": "KORO WORKWEAR Capsule 07 apparel and merchandise board on raw concrete featuring a flat-lay 280gsm washed-charcoal heavyweight oversized T-shirt back view with fold-blended SILENCE IN MOTION chalk screenprint typography, cyan wireframe wave mesh, hollow-outline 07 numeral, woven garment tag detail, ink and fabric swatches, and a four-column garment tech pack specification bar",
+      "desc": "Heavyweight 280gsm streetwear apparel and tech-pack board for Koro Workwear Capsule 07, featuring a washed-charcoal boxy tee with fold-modulated SILENCE IN MOTION plastisol screenprint, hollow-outline 07, woven neck label, and garment specs.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 114,
       "num": "114",
