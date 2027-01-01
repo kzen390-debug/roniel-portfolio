@@ -1,8 +1,24 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01",
-  "total": 120,
+  "updatedAt": "2027-01-02",
+  "total": 121,
   "items": [
+    {
+      "id": 121,
+      "num": "121",
+      "title": "VERA CYCLING CLUB — Aero 01 Pro Cycling Jersey Spec Board",
+      "shortTitle": "VERA CYCLING CLUB",
+      "category": "SPORTSWEAR KIT",
+      "group": "Apparel & Merch",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/121-vera-cycling-aero-kit.webp",
+      "src": "assets/designs/121-vera-cycling-aero-kit.jpg",
+      "alt": "VERA CYCLING CLUB Aero 01 technical road cycling jersey flat-lay spec board in deep cobalt, chalk white, and volt-lime laser cuff with fabric-blended chest branding, colorway swatches, and garment telemetry",
+      "desc": "Technical apparel lookbook and garment specification board for Chamonix cycling collective Vera Cycling Club, featuring fabric-blended chest graphics with a realistic hidden-zipper seam break, Italian warp-knit colorway swatches, and wind-tunnel telemetry.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 120,
       "num": "120",
