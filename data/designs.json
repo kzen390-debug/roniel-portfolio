@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 116,
+  "total": 117,
   "items": [
+    {
+      "id": 117,
+      "num": "117",
+      "title": "ATELIER BRASA — Tasting Menu & Print Collateral Suite",
+      "shortTitle": "ATELIER BRASA",
+      "category": "MENU DESIGN",
+      "group": "Editorial & Print",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/117-atelier-brasa-tasting-menu.webp",
+      "src": "assets/designs/117-atelier-brasa-tasting-menu.jpg",
+      "alt": "ATELIER BRASA fine-dining tasting menu folio, archival dish photographic plate, and forest-olive sommelier wine pairing card flat-lay",
+      "desc": "Tactile three-piece fine-dining print suite for Atelier Brasa in Lisbon featuring a 320gsm cotton-rag tasting menu folio with blind deboss and copper ink, an archival stoneware dish plate, and a forest-olive cellar pairing card.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 116,
       "num": "116",
