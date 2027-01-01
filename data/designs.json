@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 117,
+  "total": 118,
   "items": [
+    {
+      "id": 118,
+      "num": "118",
+      "title": "NORDRIC — Architectural Lighting Brand Identity System",
+      "shortTitle": "NORDRIC",
+      "category": "BRAND IDENTITY",
+      "group": "Product & Brand",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/118-nordric-brand-identity.webp",
+      "src": "assets/designs/118-nordric-brand-identity.jpg",
+      "alt": "NORDRIC Copenhagen architectural lighting and acoustics brand identity guidelines board featuring geometric monogram, pendant photography, yellow typography specimen, material swatches, stationery flat-lay, and iconography",
+      "desc": "Six-module Swiss-Nordic brand identity guidelines board for Copenhagen lighting studio Nordric, uniting a 1:8 geometric light-slit monogram, anodized pendant art direction, Signal Amber Inter Display typography, RAL material swatches, edge-painted cotton business cards, and geometric system icons.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 117,
       "num": "117",
