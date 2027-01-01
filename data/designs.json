@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 113,
+  "total": 114,
   "items": [
+    {
+      "id": 114,
+      "num": "114",
+      "title": "KUNSTHALLE ZÜRICH — Form and Gravity Brutalist Ceramics Exhibition Poster",
+      "shortTitle": "KUNSTHALLE ZÜRICH",
+      "category": "EXHIBITION POSTER",
+      "group": "Posters & Campaigns",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/114-exhibition-poster-kunsthalle-zurich.webp",
+      "src": "assets/designs/114-exhibition-poster-kunsthalle-zurich.jpg",
+      "alt": "KUNSTHALLE ZURICH Form and Gravity Swiss museum exhibition poster on warm cotton rag paper featuring a brutalist stoneware ceramic monolith cutout with a central circular void revealing giant ultramarine cobalt FORM AND GRAVITY display typography behind it, a jet-black 1968-2027 retrospective stamp in the foreground, and a three-column Swiss grid listing artists, dates, and venue details",
+      "desc": "Swiss lithograph museum exhibition poster for Kunsthalle Zürich, interleaving a brutalist terracotta stoneware monolith cutout with giant ultramarine cobalt FORM AND GRAVITY typography visible through its central void and a three-column exhibition grid.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 113,
       "num": "113",
