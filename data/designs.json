@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 121,
+  "total": 122,
   "items": [
+    {
+      "id": 122,
+      "num": "122",
+      "title": "MORI & LUND — Responsive Architecture Portfolio Website",
+      "shortTitle": "MORI & LUND",
+      "category": "WEB DESIGN",
+      "group": "UI & Web",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/122-mori-lund-architecture-web.webp",
+      "src": "assets/designs/122-mori-lund-architecture-web.jpg",
+      "alt": "MORI & LUND Kyoto-Stockholm architecture practice responsive website showcase featuring desktop browser and overlapping mobile mockup of the Naoshima Timber Pavilion on warm travertine stone with Playfair Display design system tokens",
+      "desc": "Responsive desktop and mobile web design showcase for Kyoto-Stockholm architecture studio Mori & Lund, pairing serene cedar-and-travertine spatial photography with Playfair Display editorial typography, moss-green accents, and a documented 1440px/390px design system.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 121,
       "num": "121",
