@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 119,
+  "total": 120,
   "items": [
+    {
+      "id": 120,
+      "num": "120",
+      "title": "COPPA DELLE ALPI — 60° Classic Alpine Motorsport Poster",
+      "shortTitle": "COPPA DELLE ALPI",
+      "category": "AUTOMOTIVE POSTER",
+      "group": "Posters & Campaigns",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/120-coppa-delle-alpi-poster.webp",
+      "src": "assets/designs/120-coppa-delle-alpi-poster.jpg",
+      "alt": "COPPA DELLE ALPI 60th anniversary Swiss-Italian motorsport poster featuring a classic 1960s crimson grand touring coupe on a golden Alpine hairpin pass, elevation profile chart, and Scuderia Valle Milano crest on warm ivory lithograph stock",
+      "desc": "Swiss-Italian heritage motorsport lithograph poster for the 60th Coppa delle Alpi (Milan to St. Moritz), pairing a 35mm Kodachrome-graded classic crimson GT coupe carving Passo dello Stelvio with a plotted 4-pass Alpine elevation profile, italic crimson edition numeral, and Scuderia Valle Milano shield crest.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 119,
       "num": "119",
