@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 122,
+  "total": 123,
   "items": [
+    {
+      "id": 123,
+      "num": "123",
+      "title": "WIENER KAMMERORCHESTER — Season Program & Concert Ticket Suite",
+      "shortTitle": "WIENER KAMMERORCHESTER",
+      "category": "EVENT PROGRAM",
+      "group": "Editorial & Print",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/123-wiener-kammerorchester-program.webp",
+      "src": "assets/designs/123-wiener-kammerorchester-program.jpg",
+      "alt": "Wiener Kammerorchester Symphonie Nr. 9 saddle-stitched cotton season program booklet spread and perforated Konzerthaus Wien concert ticket suite in deep burgundy, warm ivory, and brushed gold foil.",
+      "desc": "Saddle-stitched cotton-stock season program spread and matching perforated concert ticket suite for Wiener Kammerorchester at Konzerthaus Wien, pairing a gold-foiled burgundy cover, chiaroscuro cello scroll photography, and Swiss-aligned repertoire typography.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 122,
       "num": "122",
