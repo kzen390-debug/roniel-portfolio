@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T12:59:36Z",
-  "total": 46,
+  "updatedAt": "2027-01-01T16:27:04Z",
+  "total": 47,
   "items": [
     {
       "id": 1,
@@ -416,6 +416,15 @@
       "src": "videos/46_solis_botanica_skincare.mp4",
       "poster": "videos/posters/46_solis_botanica_skincare.webp",
       "detail": "Sun-drenched alabaster-to-espresso luxury skincare commercial featuring Z-depth editorial serif typography behind a frosted amber dropper bottle, three clinical botanical active cards, 3-drop ritual & 24-hour antioxidant telemetry, +94% 14-day radiance counter, and warm 106 BPM Rhodes & cello soundtrack."
+    },
+    {
+      "id": 47,
+      "num": "47",
+      "title": "VELA PAY — Zero-FX Metal Card & App Launch",
+      "mode": "Mobile Fintech App Launch & 3D Spatial UI Promo",
+      "src": "videos/47_vela_pay_app_launch.mp4",
+      "poster": "videos/posters/47_vela_pay_app_launch.webp",
+      "detail": "Midnight sapphire and electric mint-cobalt fintech app launch featuring a floating brushed titanium metal card, live PHP/USD/JPY/EUR multi-currency spatial glass wallet with 200ms settlement telemetry, 1-tap group split and instant card-freeze controls, and a driving 122 BPM keynote electronica soundtrack."
     }
   ]
 }
