@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-01",
-  "total": 115,
+  "total": 116,
   "items": [
+    {
+      "id": 116,
+      "num": "116",
+      "title": "VELDEN MOTORS — V-04 Electric Automotive Cockpit OS 4.2 HMI Showcase",
+      "shortTitle": "VELDEN MOTORS",
+      "category": "AUTOMOTIVE UI/UX",
+      "group": "UI & Web",
+      "aspect": "4:5",
+      "thumb": "assets/designs/thumbs/116-automotive-ui-velden-cockpit-os.webp",
+      "src": "assets/designs/116-automotive-ui-velden-cockpit-os.jpg",
+      "alt": "VELDEN MOTORS V-04 Electric automotive HMI showcase featuring a panoramic obsidian OLED cockpit display with a 118 km/h tabular speedometer, 3D electric SUV ADAS lane-assist viewport, active route navigation and spatial audio cards, an 800V energy and thermal telemetry bar chart, tactile drive mode and dual-zone climate controls, and ISO 15005 HMI ergonomic specifications",
+      "desc": "Nordic dark-mode automotive HMI and cockpit OS 4.2 showcase for Velden Motors V-04 Electric, uniting a panoramic ADAS 3D lane-assist instrument cluster with 800V energy telemetry, tactile cabin controls, and ISO 15005 ergonomic specs.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 115,
       "num": "115",
