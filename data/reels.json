@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-02T08:56:54Z",
-  "total": 51,
+  "updatedAt": "2027-01-02T12:22:01Z",
+  "total": 52,
   "items": [
     {
       "id": 1,
@@ -461,6 +461,15 @@
       "src": "videos/51_zdepth_poster_tutorial.mp4",
       "poster": "videos/posters/51_zdepth_poster_tutorial.webp",
       "detail": "Swiss-Editorial Design Tutorial & Before/After Z-Depth Breakdown Reel"
+    },
+    {
+      "id": 52,
+      "num": "52",
+      "title": "SIARGAO IN PAPER",
+      "mode": "Paper Diorama",
+      "src": "videos/52_siargao_paper_diorama.mp4",
+      "poster": "videos/posters/52_siargao_paper_diorama.webp",
+      "detail": "3D Paper-Cutout Diorama & Tactile Coastal Travel Storytelling Reel"
     }
   ]
 }
