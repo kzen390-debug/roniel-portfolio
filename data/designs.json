@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 124,
+  "total": 125,
   "items": [
+    {
+      "id": 125,
+      "num": "125",
+      "title": "HOROLOGIE GENÈVE — Calibre HG-09 Mechanical Movement Anatomy",
+      "shortTitle": "HOROLOGIE GENÈVE",
+      "category": "INFOGRAPHIC",
+      "group": "Infographics & Motion",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/125-horologie-geneve-calibre.webp",
+      "src": "assets/designs/125-horologie-geneve-calibre.jpg",
+      "alt": "Horologie Genève Calibre HG-09 Swiss mechanical watch movement technical anatomy infographic on deep midnight-slate blueprint grid with brass protractor callouts, 72-hour balance amplitude decay curve, and dimensional specifications.",
+      "desc": "Swiss horological engineering infographic for Horologie Genève Calibre HG-09, pairing an overhead macro caliber photograph with precision brass protractor callouts, 6 annotated movement components, key chronometric telemetry, and a 72-hour balance amplitude decay chart.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 124,
       "num": "124",
