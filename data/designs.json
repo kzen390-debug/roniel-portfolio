@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 128,
+  "total": 129,
   "items": [
+    {
+      "id": 129,
+      "num": "129",
+      "title": "MONOLITH QUARTERLY — Issue 19 Architecture Magazine Spread",
+      "shortTitle": "MONOLITH QUARTERLY",
+      "category": "MAGAZINE SPREAD",
+      "group": "Editorial & Print",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/129-monolith-quarterly-spread.webp",
+      "src": "assets/designs/129-monolith-quarterly-spread.jpg",
+      "alt": "Monolith Quarterly Issue 19 Swiss-bound architecture magazine open spread and front cover showcase on a dark slate studio desk, featuring a two-column editorial essay with cobalt drop cap, full-page Naoshima timber and concrete pavilion plate, and print colophon.",
+      "desc": "Swiss-bound architecture quarterly spread and cover suite for Monolith Quarterly Issue 19, pairing two-column Cormorant Garamond editorial typography and electric cobalt accents with a full-bleed Japanese cedar and concrete pavilion photograph and offset print colophon.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 128,
       "num": "128",
