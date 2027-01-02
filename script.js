@@ -41,7 +41,7 @@
           d.category.toLowerCase().includes(q) ||
           d.group.toLowerCase().includes(q) ||
           d.desc.toLowerCase().includes(q) ||
-          d.num.includes(q)
+          String(d.num ?? '').includes(q)
         );
       });
       return {
