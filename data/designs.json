@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 129,
+  "total": 130,
   "items": [
+    {
+      "id": "130",
+      "num": "130",
+      "title": "CARTIERA VALLE — Fabriano Brand Identity & Letterpress Suite",
+      "shortTitle": "CARTIERA VALLE",
+      "category": "BRAND IDENTITY",
+      "group": "Product & Brand",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/130-cartiera-valle-identity.webp",
+      "src": "assets/designs/130-cartiera-valle-identity.jpg",
+      "alt": "Cartiera Valle brand identity and letterpress stationery suite flat-lay on honed travertine featuring 600gsm cotton letterhead, stacked bone and terracotta business cards, brass foil stamping, pigment swatches, and Playfair Display typography specimen",
+      "desc": "Tactile brand identity and letterpress stationery showcase for Fabriano cotton paper mill Cartiera Valle, pairing deckle-edge 600gsm cotton correspondence, brass-foil terracotta business cards, laser-etched ruler calibration, and a four-swatch pigment and Playfair Display typography system on honed travertine.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 129,
       "num": "129",
