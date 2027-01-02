@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 127,
+  "total": 128,
   "items": [
+    {
+      "id": 128,
+      "num": "128",
+      "title": "KINETA AUDIO — Field-01 Portable Tape Sampler Mobile App UI",
+      "shortTitle": "KINETA AUDIO",
+      "category": "MOBILE UI/UX",
+      "group": "UI & Web",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/128-kineta-audio-app-ui.webp",
+      "src": "assets/designs/128-kineta-audio-app-ui.jpg",
+      "alt": "Kineta Audio Field-01 iOS mobile app UI showcase featuring two staggered titanium smartphones over architectural concrete and brushed aluminum, displaying a dual tape reel recorder, 4-track mixer faders, XY analog filter pad, rotary saturation dials, and field stems library.",
+      "desc": "Industrial hardware-inspired iOS audio app UI showcase for Kineta Audio Field-01, pairing dark OLED tape-deck reels, a 4-track analog summing mixer, real-time XY filter pad, rotary saturation encoders, and lossless field stem browser across two staggered titanium devices.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 127,
       "num": "127",
