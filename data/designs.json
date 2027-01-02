@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 131,
+  "total": 132,
   "items": [
+    {
+      "id": "132",
+      "num": 132,
+      "title": "KINETIK 27 — Kunsthalle Basel Architectural Exhibition Poster",
+      "shortTitle": "KINETIK 27",
+      "category": "EXHIBITION POSTER",
+      "group": "Posters & Campaigns",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/132-kinetik-27-exhibition-poster.webp",
+      "src": "assets/designs/132-kinetik-27-exhibition-poster.jpg",
+      "alt": "Kinetik 27 Swiss architectural museum exhibition poster for Kunsthalle Basel featuring a cast-concrete ring and brushed-steel ribbon sculpture interleaved in front of International Klein Cobalt and matte carbon display typography with a cadmium yellow accent bar and four-column exhibition schedule",
+      "desc": "Swiss brutalist exhibition poster for Kunsthalle Basel's Kinetik 27 showcase, interleaving a cast-concrete ring and cold-rolled steel ribbon sculpture in Z-depth against International Klein Cobalt Anton display typography, cadmium yellow accents, and a four-column curatorial and schedule ledger.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 131,
       "num": "131",
