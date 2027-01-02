@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 126,
+  "total": 127,
   "items": [
+    {
+      "id": 127,
+      "num": "127",
+      "title": "ARCHIVIO NORD — Heavyweight Canvas Tote & Print Capsule",
+      "shortTitle": "ARCHIVIO NORD",
+      "category": "MERCH DESIGN",
+      "group": "Apparel & Merch",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/127-archivio-nord-tote.webp",
+      "src": "assets/designs/127-archivio-nord-tote.jpg",
+      "alt": "Archivio Nord Edition 04 heavyweight 16oz unbleached cotton canvas tote bag flat-lay with two-color forest green and terracotta Nordic colonnade arch screenprint, woven cotton hangtag with brass eyelet, and garment specification board.",
+      "desc": "Physical merchandise capsule presentation for Archivio Nord architectural press (Copenhagen / Milan), featuring a 16oz unbleached duck cotton tote bag with 2-color water-based screenprint, punched brass-eyelet hangtag, and Pantone ink swatch specification card.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 126,
       "num": "126",
