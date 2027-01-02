@@ -1,8 +1,24 @@
 {
   "version": 2,
   "updatedAt": "2027-01-02",
-  "total": 125,
+  "total": 126,
   "items": [
+    {
+      "id": 126,
+      "num": "126",
+      "title": "LA CASA DEL VENTO — Official Festival Cinema Poster",
+      "shortTitle": "LA CASA DEL VENTO",
+      "category": "FILM POSTER",
+      "group": "Posters & Campaigns",
+      "aspect": "4 / 5",
+      "thumb": "assets/designs/thumbs/126-la-casa-del-vento-poster.webp",
+      "src": "assets/designs/126-la-casa-del-vento-poster.jpg",
+      "alt": "La Casa del Vento 35mm theatrical cinema poster directed by Elena Marchetti featuring a lone woman in a terracotta coat on a sunlit brutalist Mediterranean cliffside terrace overlooking a deep cobalt sea, Venice festival laurel, serif title lockup, and condensed European billing block.",
+      "desc": "European art-house cinema one-sheet poster for La Casa del Vento (Studio Lumière & Cine-Sud), pairing 35mm Kodak Portra Mediterranean architectural photography with a Venice Film Festival laurel, asymmetric serif display typography, critical pull-quote, and a classic two-tier condensed billing block.",
+      "width": 1080,
+      "height": 1350,
+      "featured": true
+    },
     {
       "id": 125,
       "num": "125",
