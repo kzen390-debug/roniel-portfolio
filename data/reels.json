@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-02T00:11:42Z",
-  "total": 49,
+  "updatedAt": "2027-01-02T04:11:41Z",
+  "total": 50,
   "items": [
     {
       "id": 1,
@@ -443,6 +443,15 @@
       "src": "videos/49_harbor99_jersey_drop.mp4",
       "poster": "videos/posters/49_harbor99_jersey_drop.webp",
       "detail": "Vintage cream lookbook to deep court-emerald apparel drop featuring a 280 GSM breathable mesh basketball jersey with bespoke cream-and-gold varsity sublimation print, three fabric & craft spec cards, numbered 300-unit sizing board (S–2XL), and a 94 BPM boom-bap jazz-hop soundtrack."
+    },
+    {
+      "id": 50,
+      "num": "50",
+      "title": "SOLARIS SOUND 2027",
+      "mode": "Event Motion",
+      "src": "videos/50_solaris_sound_festival.mp4",
+      "poster": "videos/posters/50_solaris_sound_festival.webp",
+      "detail": "Music & Visual Arts Festival Teaser · 3D Kinetic Poster-to-Motion Reel"
     }
   ]
 }
